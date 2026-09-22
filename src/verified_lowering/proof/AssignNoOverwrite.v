@@ -95,7 +95,7 @@ Proof.
             fun l =>
               match l with
               | x::xs => (x/eval_Zexpr_Z_total $0 k)%Z
-                          ::(Zmod x (eval_Zexpr_Z_total $0 k))%Z::xs
+                          ::(Z.modulo x (eval_Zexpr_Z_total $0 k))%Z::xs
               | _ => l
               end). eassumption.
   - intros. cases x. propositional.

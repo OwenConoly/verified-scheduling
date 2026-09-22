@@ -68,7 +68,7 @@ Ltac stringify_int z :=
     let xstr := stringify_int x in
     let ystr := stringify_int y in
     constr:("((" ++ xstr ++ ") / (" ++ ystr ++"))")
-  | (Zmod ?x ?y)%Z =>
+  | (Z.modulo ?x ?y)%Z =>
     let xstr := stringify_int x in
     let ystr := stringify_int y in
     constr:("((" ++ xstr ++ ") % (" ++ ystr ++"))")

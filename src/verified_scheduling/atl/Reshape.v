@@ -838,7 +838,7 @@ Theorem flatten_gen_gen {X} `{TensorElem X} : forall n m f s,
     0 < m ->
     flatten (GEN [ i < Z.of_nat n ] GEN [ j < Z.of_nat m ] f i j) =
     GEN [ k < Z.of_nat n * Z.of_nat m ]
-        f (k / Z.of_nat m)%Z (Zmod k (Z.of_nat m))%Z.
+        f (k / Z.of_nat m)%Z (Z.modulo k (Z.of_nat m))%Z.
 Proof.
   intros. unfold flatten.
   rewrite gen_of_nat_length.
@@ -1007,7 +1007,7 @@ Theorem flatten_trunc_gen_gen {X} `{TensorElem X} : forall n m f s k,
     k <= n * m ->
     flatten_trunc k (GEN [ i < Z.of_nat n ] GEN [ j < Z.of_nat m ] f i j) =
     GEN [ k < Z.of_nat k ]
-        f (k / Z.of_nat m)%Z (Zmod k (Z.of_nat m))%Z.
+        f (k / Z.of_nat m)%Z (Z.modulo k (Z.of_nat m))%Z.
 Proof.
   intros. erewrite flatten_trunc_to_trunc; consistent_shape; eauto with crunch.
   erewrite flatten_gen_gen; try intros; consistent_shape; eauto.

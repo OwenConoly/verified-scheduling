@@ -174,7 +174,7 @@ Proof.
        with (shuffle:= fun l =>
                          match l with
                          | x::xs => (x/kz)%Z
-                                    ::(Zmod x kz)%Z::xs
+                                    ::(Z.modulo x kz)%Z::xs
                          | _ => l
                          end).
         - intros. cases x0. propositional.

@@ -1708,7 +1708,7 @@ Proof.
   eauto. invert H. eauto.
 Qed.
 Lemma eq_zexpr_mod_literal : forall x y,
-    eq_zexpr (ZMod (|x|)%z  (|y|)%z) (| Zmod x y |)%z.
+    eq_zexpr (ZMod (|x|)%z  (|y|)%z) (| Z.modulo x y |)%z.
 Proof.
   unfold eq_zexpr.
   propositional. invert H.

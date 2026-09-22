@@ -125,7 +125,7 @@ Proof.
     with (shuffle:=
             fun l =>
               match l with
-              | x::xs => (x/kz)%Z :: (Zmod x kz)%Z::xs
+              | x::xs => (x/kz)%Z :: (Z.modulo x kz)%Z::xs
               | _ => l
               end). eassumption.
   - intros. cases x. propositional.
