@@ -33,6 +33,17 @@ Derive add_string in
     as add_string_correct.
 Proof. cbv [add_precond add]. prove_stringy_spec. Qed.
 
+Definition nothing {T} (x : T) := True.
+
+Derive (add_reified : fvar_pATLExpr [tZ; tZ; tZ; tZ; tensor_n 4; tensor_n 4] 4) in (nothing add_reified) as garbage.
+Proof.
+  let x := eval cbv [add] in add in Reify x R_add.
+  pose (fun var => varify var [tZ; tZ; tZ; tZ; tensor_n 4; tensor_n 4] _ (R_add var)) as R_add'.
+  subst R_add. simpl in R_add'. subst add_reified.
+  let x := eval cbv [R_add'] in R_add' in instantiate (1 := x).
+  constructor.
+Defined.
+
 Axiom f : False.
 Derive add_split_string in
   (stringy_spec_of [tZ; tZ; tZ; tZ; tensor_n 4; tensor_n 4] 4 add_args add_split_string add_precond add_split)
