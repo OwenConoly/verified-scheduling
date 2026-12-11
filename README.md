@@ -3,9 +3,9 @@
 This repository contains the Coq implementation of ATL: a functional,
 high-performance tensor programming language. It also contains the verified
 scheduling tactic framework used to optimize ATL programs via a series of
-high-level source-to-source rewrites. We provide a set of examples to run and 
-demonstrate the performance capability of such framework. Additionally, this 
-repository separately contains a proof of correctness for the lowering algorithm 
+high-level source-to-source rewrites. We provide a set of examples to run and
+demonstrate the performance capability of such framework. Additionally, this
+repository separately contains a proof of correctness for the lowering algorithm
 used to compile ATL programs to imperative loop nests in C.
 
 ## Repository Structure
@@ -51,10 +51,8 @@ The starting programs in the optimizations are defined and their rescheduled cou
 | Two-stage Blur |  `Blur.v` | `blur` | `twostagepart` | `blurtwostage` |
 | Tiled Blur | `Blur.v` | `blur` | `total_tiled` | `blurtiled` |
 
-These proofs can be compiled simply by running `dune build` from the root of the repository. To recompile them even though nothing changed, run `dune clean` first.
 A small `Assumptions.v` module is provided that prints all assumptions that each of the given three proof-producing transformations depends on.
-This output is recorded in `src/verified_lowering/proof/Assumptions.expected`, and `dune test` checks that it hasn't changed.
-This output should show that the only axioms assumed are functional extensionality (`FunctionalExtensionality.functional_extensionality_dep`) and decidability of nonemptiness for natural-number predicates (`ClassicalDedekindReals.sig_forall_dec`).
+The expected output is recorded in `src/verified_lowering/proof/Assumptions.expected`.
 
 ### Performance benchmarking
 Once the example modules have been built above, you can generate and build the C library containing the example programs with `src/verified_lowering/stringify/lowtest.sh`.
@@ -69,7 +67,7 @@ When tested, these files were linked into one static library `libscheds.a` that 
 This should output a table like the one below, similar to the table in our paper.
 
 ```
-Framework   Program Time (ms) 
+Framework   Program Time (ms)
 Halide  two-stage blur   4.0
 ATL two-stage blur  4.0
 Halide    tiled blur   2.0
@@ -79,7 +77,7 @@ ATL   tiled blur   2.0
 
 The `verified_lowering` directory contains the proof and formalizations of a deeply embedded ATL definition
 and the verification of the lowering algorithm
-used to generate C code in `atl/src/verified_lowering/proof`. 
+used to generate C code in `atl/src/verified_lowering/proof`.
 This includes a pad type system used to enforce well-formedness conditions in
 programs that are input to the compiler.
 The `atl/src/verified_lowering/infer_pad` directory contains the tactic
@@ -92,15 +90,13 @@ on ATL programs derived from the ATL verified rewrite framework.
 
 These test programs can be found in the `examples` directory.
 This is a set of ATL example programs optimized using the verified rewrite
-program. 
+program.
 
 ## How to Run
 Works with Rocq 9.2. The build uses dune; run all of the commands
 below from the root of the repository.
 
-To compile the ATL language and rewrite framework, the examples, the compiler
-correctness proof, and the pad type inference tactic system (whose tests run
-as part of compilation), run:
+To compile all Rocq files, run:
 ```dune build```
 This build can take several minutes.
 
@@ -113,21 +109,10 @@ To compile only the verification of lowering run:
 To run the testing of the full verified compilation pipeline of lowering and
 pad-type inference on verified-rewrite derived programs run:
 ```src/verified_lowering/stringify/lowtest.sh```
-This runs `dune build` first. The generated C code, `libscheds.a`, and the
-test executables end up in `src/verified_lowering/stringify/lib` and `.../test`.
 
-The timing benchmarks (the `*_time` executables) are built along with the
-tests. To run them all and collect the results in `time.log`:
+To run the timing benchmarks and collect the results in `time.log`:
 ```
+src/verified_lowering/stringify/lowtest.sh
 cd src/verified_lowering/stringify/test
 ../times.sh
 ```
-
-The table of reshape-operation counts is recorded in
-`src/verified_lowering/count_reshape/Count.expected`, and `dune test` checks
-that it hasn't changed.
-
-`dune test` compares what `Assumptions.v`, `Count.v`, and the C generators
-`GenLib.v` and `GenTest.v` print with the `.expected` file next to each. If it
-reports a difference and the new output is right, run `dune promote` to update
-the file.

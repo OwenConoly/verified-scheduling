@@ -7,8 +7,6 @@ cd "$(dirname "$0")"
 
 (cd ../../.. && dune build)
 
-# dune build saves what GenLib.v and GenTest.v print in GenLib.output and
-# GenTest.output, because GenLib.expected and GenTest.expected exist.
 build=../../../_build/default/src/verified_lowering/stringify
 
 rm -rf lib test
