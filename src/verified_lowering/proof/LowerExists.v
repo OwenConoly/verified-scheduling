@@ -11,7 +11,6 @@ From Stdlib Require Import Lists.List.
 From Stdlib Require Import micromega.Lia.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import ATL Map Sets FrapWithoutSets Div Tactics.
@@ -21,9 +20,9 @@ From Lower Require Import
      ResultToArrayDelta ContextsAgree Pad ATLDeep LowerCorrect.
 
 Open Scope string_scope.
-Local Hint Constructors eval_Zexpr eval_Bexpr eval_Sexpr size_of.
+Local Hint Constructors eval_Zexpr eval_Bexpr eval_Sexpr size_of : core.
 Local Hint Resolve
-      eval_Zexprlist_includes_valuation includes_add_new None_dom_lookup.
+      eval_Zexprlist_includes_valuation includes_add_new None_dom_lookup : core.
 Local Hint Resolve eval_Zexpr_Z_eval_Zexpr' : core.
 
 Hint Resolve no_dup_var_generation no_dup_mesh_grid
@@ -262,7 +261,7 @@ Proof.
          2: { eapply H19; lia. }
          2: { eauto. }
          cases (reindexer
-                  (((! i ! - lo)%z, (hi - lo)%z)
+                  (((ZVar i - lo)%z, (hi - lo)%z)
                      :: shape_to_index (result_shape_Z r) (shape_to_vars (result_shape_Z r)))).
          { eapply reindexer_not_empty_vars_in_index in Heq. invert Heq.
            apply Hrdx.
@@ -431,7 +430,7 @@ Proof.
          2: { apply H16. lia. }
          2: { eauto. }
          cases (reindexer
-                  (((! i ! - lo)%z, (hi - lo)%z)
+                  (((ZVar i - lo)%z, (hi - lo)%z)
                      :: shape_to_index (result_shape_Z r) (shape_to_vars (result_shape_Z r)))).
          { eapply reindexer_not_empty_vars_in_index in Heq. invert Heq.
            apply Hrdx.
@@ -595,7 +594,7 @@ Proof.
          2: { apply H18. lia. }
          2: { eauto. }
          cases (reindexer
-                  (((! i ! - lo)%z, (hi - lo)%z)
+                  (((ZVar i - lo)%z, (hi - lo)%z)
                      :: shape_to_index (result_shape_Z r) (shape_to_vars (result_shape_Z r)))).
          { eapply reindexer_not_empty_vars_in_index in Heq. invert Heq.
            apply Hrdx.
@@ -757,7 +756,7 @@ Proof.
     2: { apply H19; lia. }
     2: { eauto. }
     cases (reindexer
-             (((! i ! - lo)%z, (hi - lo)%z)
+             (((ZVar i - lo)%z, (hi - lo)%z)
                 :: shape_to_index (result_shape_Z r) (shape_to_vars (result_shape_Z r)))).
          { eapply reindexer_not_empty_vars_in_index in Heq. invert Heq.
            apply Hrdx.

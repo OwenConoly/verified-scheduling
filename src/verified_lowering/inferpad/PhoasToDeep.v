@@ -14,7 +14,7 @@ From Lower Require Import Zexpr Bexpr Array Range Sexpr ListMisc
   Constant ATLDeep Result.
 From Inferpad Require Import NatToString TensorToResult ATLPhoas.
 
-Notation S := Datatypes.S.
+Abbreviation S := Datatypes.S.
 
 Local Set Default Goal Selector "!".
 
@@ -191,7 +191,7 @@ Fixpoint stringvar_ATLexpr {n} (name : nat) (e : pATLexpr (fun _ => tagged_strin
 Fixpoint valuation_of (ctx : list (ctx_elt2 (fun _ => tagged_string) interp_type_result)) : valuation :=
   match ctx with
   | {| ctx_elt_t := tZ; ctx_elt_p1 := x; ctx_elt_p2 := y |} :: ctx' =>
-      valuation_of ctx' $+ (x, y)
+      (valuation_of ctx') $+ (x, y)
   | _ :: ctx' => valuation_of ctx'
   | nil => $0
   end.
@@ -199,7 +199,7 @@ Fixpoint valuation_of (ctx : list (ctx_elt2 (fun _ => tagged_string) interp_type
 Fixpoint ec_of (ctx : list (ctx_elt2 (fun _ => tagged_string) interp_type_result)) : expr_context :=
   match ctx with
   | {| ctx_elt_t := tensor_n n; ctx_elt_p1 := x; ctx_elt_p2 := y |} :: ctx' =>
-      ec_of ctx' $+ (x, y)
+      (ec_of ctx') $+ (x, y)
   | _ :: ctx' => ec_of ctx'
   | nil => $0
   end.

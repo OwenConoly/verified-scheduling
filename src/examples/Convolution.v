@@ -63,6 +63,7 @@ Proof.
   auto with crunch.
 Qed.
  *)
+Create HintDb examples.
 Hint Unfold conv1 : examples.
 Section conv.
   Variables (c : list R) (n m : Z).

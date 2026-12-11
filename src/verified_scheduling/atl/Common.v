@@ -14,7 +14,6 @@ From Stdlib Require Import Logic.FunctionalExtensionality.
 From Stdlib Require Import Classes.Morphisms.
 Import Zorder.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 
 Import ListNotations.
 
@@ -1203,7 +1202,7 @@ Proof.
   - rewrite simpl_sum_helper.
     analyze_bool.
     + simpl andb.
-      assert (forall x, x+1 =? a = (x =? a-1))%Z.
+      assert (forall x, (x+1 =? a) = (x =? a-1))%Z.
       intros; unbool; lia.
       assert (sum_helper (S n) a (fun x : Z => |[ (x + 1 =? a) && f (x + 1) ]| g (x + 1)%Z) =
                 sum_helper (S n) a (fun x : Z => |[ (x =? a-1) && f (x + 1) ]| g (x + 1)%Z)).
@@ -1224,7 +1223,7 @@ Proof.
       eauto with crunch.
       rewrite Z.sub_add. auto.
     + simpl andb.
-      assert (forall x, x+1 =? a = (x =? a-1))%Z by (intros; unbool; lia).
+      assert (forall x, (x+1 =? a) = (x =? a-1))%Z by (intros; unbool; lia).
       assert (sum_helper (S n) m (fun x : Z => |[ (x + 1 =? a) && f (x + 1) ]| g (x + 1)%Z) =
                 sum_helper (S n) m (fun x : Z => |[ (x =? a-1) && f (x + 1) ]| g (x + 1)%Z)).
       { eapply sum_helper_eq_bound; intros. rewrite H5. eauto. }
@@ -1241,7 +1240,7 @@ Proof.
       intros. eauto with crunch.
       rewrite Z.sub_add. auto.
     + simpl andb.
-      assert (forall x, x+1 =? a = (x =? a-1))%Z by (intros; unbool; lia).
+      assert (forall x, (x+1 =? a) = (x =? a-1))%Z by (intros; unbool; lia).
       assert (sum_helper (S n) m (fun x : Z => |[ (x + 1 =? a) && f (x + 1) ]| g (x + 1)%Z) = sum_helper (S n) m (fun x : Z => |[ (x =? a-1) && f (x + 1) ]| g (x + 1)%Z)).
       { eapply sum_helper_eq_bound; intros. rewrite H5. eauto. }
       rewrite H6.
@@ -1257,7 +1256,7 @@ Proof.
       eauto with crunch.
       rewrite Z.sub_add. auto.
     + simpl andb.
-      assert (forall x, x+1 =? a = (x =? a-1))%Z by (intros; unbool; lia).
+      assert (forall x, (x+1 =? a) = (x =? a-1))%Z by (intros; unbool; lia).
       assert (sum_helper (S n) m (fun x : Z => |[ (x + 1 =? a) && f (x + 1) ]| g (x + 1)%Z) = sum_helper (S n) m (fun x : Z => |[ (x =? a-1) && f (x + 1) ]| g (x + 1)%Z)).
       { eapply sum_helper_eq_bound; intros. rewrite H5. eauto. }
       rewrite H6.
@@ -1338,8 +1337,8 @@ Lemma sum_bound_indic_no_f_guard {X} `{TensorElem X} :
 Proof.
   intros.
   erewrite sum_bound_indic_no_f.
-  assert (a<?N = true)%Z by (unbool; lia).
-  assert (0<=?a = true)%Z by (unbool; lia).
+  assert ((a<?N) = true)%Z by (unbool; lia).
+  assert ((0<=?a) = true)%Z by (unbool; lia).
   rewrite H4, H3.
   simpl. apply true_iverson. auto with crunch.
   eauto.
@@ -1483,7 +1482,7 @@ Qed.
 
 Lemma get_sum_helper {X} `{TensorElem X} : forall n f I s m,
     (forall x, m <= x /\ x < m + Z.of_nat (S n) -> consistent (f x) s)%Z ->
-    sum_helper (S n) m (fun i => f i _[I]) = (sum_helper (S n) m f) _[I].
+    sum_helper (S n) m (fun i => (f i) _[I]) = (sum_helper (S n) m f) _[I].
 Proof.
   induction n; intros.
   - simpl. rewrite bin_null_id_r.
@@ -2557,9 +2556,9 @@ Proof.
   erewrite consistent_length; eauto.
   erewrite consistent_length; eauto.
   rewrite get_gen_some by (zify; lia).
-  assert (i<? Z.of_nat n = true)%Z by (unbool; zify; lia).
+  assert ((i<? Z.of_nat n) = true)%Z by (unbool; zify; lia).
   rewrite H4. rewrite true_iverson.
-  assert (Z.of_nat n <=? i = false)%Z by (unbool; zify; lia).
+  assert ((Z.of_nat n <=? i) = false)%Z by (unbool; zify; lia).
   rewrite H5.
   unfold iverson. rewrite bin_comm.
   eapply bin_mul_0_id.
@@ -2580,9 +2579,9 @@ Proof.
   erewrite consistent_length; eauto.
   erewrite consistent_length; eauto.
   rewrite get_gen_some by (zify; lia).
-  assert ( Z.of_nat n <=? i= true)%Z by (unbool; zify; lia).
+  assert ( (Z.of_nat n <=? i)= true)%Z by (unbool; zify; lia).
   rewrite H4. rewrite true_iverson.
-  assert (i<? Z.of_nat n = false)%Z by (unbool; zify; lia).
+  assert ((i<? Z.of_nat n) = false)%Z by (unbool; zify; lia).
   rewrite H5.
   unfold iverson.
   eapply bin_mul_0_id.
@@ -2619,7 +2618,7 @@ Proof.
     eapply consistent_gen; eauto.
     eauto.
     eauto.
-  - assert (Z.of_nat n <=? i = true)%Z by (unbool; auto).
+  - assert ((Z.of_nat n <=? i) = true)%Z by (unbool; auto).
     rewrite H5.
     rewrite true_iverson.
     rewrite bin_comm.

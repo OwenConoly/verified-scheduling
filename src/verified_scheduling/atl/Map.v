@@ -18,7 +18,7 @@ Module Type S.
   Parameter transform : forall A B, fmap A B -> (A -> A) -> fmap A B.
 
   Notation "$0" := (empty _ _).
-  Notation "m $+ ( k , v )" := (add m k v) (at level 50, left associativity).
+  Notation "m $+ ( k , v )" := (add m k v) (at level 1, left associativity).
   Infix "$-" := remove (at level 50, left associativity).
   Infix "$++" := join (at level 50, left associativity).
   Infix "$?" := lookup (at level 50, no associativity).
@@ -149,6 +149,7 @@ Module Type S.
 
   Hint Resolve includes_lookup includes_add empty_includes : core.
 
+  Create Rewrite HintDb core.
   Hint Rewrite lookup_empty lookup_add_eq lookup_add_ne lookup_remove_eq lookup_remove_ne
        lookup_merge lookup_restrict_true lookup_restrict_false using congruence.
 
@@ -607,7 +608,7 @@ Module M : S.
     Variables K V : Type.
 
     Notation "$0" := (@empty K V).
-    Notation "m $+ ( k , v )" := (add m k v) (at level 50, left associativity).
+    Notation "m $+ ( k , v )" := (add m k v) (at level 1, left associativity).
     Infix "$-" := remove (at level 50, left associativity).
     Infix "$++" := join (at level 50, left associativity).
     Infix "$?" := lookup (at level 50, no associativity).

@@ -11,7 +11,6 @@ From Stdlib Require Import Lists.List.
 From Stdlib Require Import micromega.Lia.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import ATL Map Sets FrapWithoutSets Div Tactics Common CommonTactics.
@@ -21,8 +20,8 @@ From Lower Require Import Zexpr Bexpr Array Range Sexpr Result ListMisc Meshgrid
 
 Open Scope string_scope.
 
-Hint Constructors size_of.
-Hint Unfold eval_Zexpr_Z_total.
+Hint Constructors size_of : core.
+Hint Unfold eval_Zexpr_Z_total : core.
 Arguments sub : simpl nomatch.
 
 Lemma all_nat_nonneg : forall x, 0 <= x. lia. Qed.
@@ -173,7 +172,7 @@ Ltac arith :=
   repeat match goal with
          | |- context[min 0 _] => rewrite min_0_l
          | |- context[min _ 0] => rewrite min_0_r
-         | |- context[ (0 / _)%nat ] => rewrite div_0_l
+         | |- context[ (0 / _)%nat ] => rewrite Div0.div_0_l
          | |- context[ (0 / _)%Z ] => rewrite Z.div_0_l
          | |- context[ (0 //n _)%nat ] => rewrite div_ceil_n_0
          | |- context[ (_ - 0)%Z ] => rewrite Z.sub_0_r

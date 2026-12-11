@@ -11,7 +11,6 @@ From Stdlib Require Import Lists.List.
 From Stdlib Require Import micromega.Lia.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import ATL Map Sets FrapWithoutSets Div Tactics.

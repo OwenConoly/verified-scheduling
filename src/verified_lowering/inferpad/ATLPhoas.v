@@ -14,7 +14,7 @@ From Lower Require Import Zexpr Bexpr Array Range Sexpr ListMisc
   Constant ATLDeep Result.
 From Inferpad Require Import NatToString TensorToResult.
 
-Notation S := Datatypes.S.
+Abbreviation S := Datatypes.S.
 
 Local Set Default Goal Selector "!".
 
@@ -1133,6 +1133,7 @@ Lemma blah' :
 Proof. reflexivity. Qed.
 Hint Immediate blah' : core.
 
+Create HintDb consistent.
 Hint Resolve consistent_iverson consistent_concat consistent_transpose consistent_truncr consistent_truncl consistent_flatten consistent_pad_l consistent_pad_r : consistent.
 Lemma sound_sizeof_tensor_has_size n e_shal sz ctx e_res :
   wf_ATLexpr interp_type_tagged interp_type_result ctx n e_shal e_res ->
@@ -1173,9 +1174,7 @@ Proof.
     eapply H'; eauto.
   - apply consistent_truncr; eauto with consistent. lia.
   - apply consistent_truncl; eauto with consistent. lia.
-  - apply consistent_pad_l; eauto with consistent.
-  - apply consistent_pad_r; eauto with consistent.
-    Unshelve. all: exact (dummy_result _).
+  Unshelve. all: exact (dummy_result _).
 Qed.
 
 Lemma result_of_pATLexpr_correct ctx n e_shal e_res sh :

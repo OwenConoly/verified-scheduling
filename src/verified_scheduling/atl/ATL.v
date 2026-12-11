@@ -11,7 +11,6 @@ Import BinNatDef.
 
 Import ListNotations.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 
 Class TensorElem (A : Type) :=
   { null : A;
@@ -56,6 +55,8 @@ Proof.
   intros. rewrite bin_comm. apply bin_null_id_r.
 Qed.
 
+Create Rewrite HintDb crunch.
+Create HintDb crunch.
 Hint Rewrite @bin_null_id_l : crunch.
 Hint Rewrite @bin_null_id_r : crunch.
 Hint Rewrite @mul_1_id : crunch.
@@ -77,14 +78,14 @@ Definition let_binding {X Y} (bindexp : X) (inexp : X -> Y) :=
   inexp bindexp.
 
 Notation "'tlet' x ':=' e 'in' f" := (let_binding e (fun x => f))
-                                       (at level 81).
+                                       (at level 36, f at level 80).
 
 (* Iverson bracket *)
 Definition iverson `{TensorElem X} (b : bool) (e : X) :=
   scalar_mul (if b then 1%R else 0%R) e.
 
 Notation "|[ b ]| e" := (iverson b%Z e)
-                          (at level 80,
+                          (at level 36, e at level 79,
                            format "'[hv ' |[  b  ]| ']' '[hv '  e ']'").
   
 (* Tensor generation *)
@@ -101,14 +102,14 @@ Definition gen `{TensorElem X} (y : Z) :=
   genr 0%Z y.
 
 Notation "'GEN' [ m <= i < n ] e " := (genr m n (fun i => e))
-                                        (at level 36,
+                                        (at level 33,
                                          e at level 36,
                                          m, i, n at level 50,
                                          format
          "'[hv ' 'GEN'  [  m  <=  i  <  n  ] ']' '//' e").
 
 Notation "'GEN' [ i < n ] e " := (gen n (fun i => e))
-                                        (at level 36,
+                                        (at level 33,
                                          e at level 36,
                                          i, n at level 50,
                                          format
@@ -128,14 +129,14 @@ Definition sum `{TensorElem X} (y : Z) :=
   sumr 0%Z y.
 
 Notation "'SUM' [ m <= i < n ] e " := (sumr m n (fun i => e))
-                                        (at level 36,
+                                        (at level 33,
                                          e at level 36,
                                          m, i, n at level 50,
                                          format
          "'[hv ' 'SUM'  [  m  <=  i  <  n  ] ']' '//' e").
 
 Notation "'SUM' [ i < n ] e " := (sum n (fun i => e))
-                                        (at level 36,
+                                        (at level 33,
                                          e at level 36,
                                          i, n at level 50,
                                          format
@@ -156,7 +157,7 @@ Definition get `{TensorElem X} (v : list X) (i : Z) : X :=
   end.
 
 Notation "x _[ i ; .. ; j ]" :=
-  (get .. (get x i%Z) .. j%Z) (at level 33).
+  (get .. (get x i%Z) .. j%Z) (at level 1).
 
 Arguments get : simpl never.
 

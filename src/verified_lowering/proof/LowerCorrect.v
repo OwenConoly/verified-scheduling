@@ -11,7 +11,6 @@ From Stdlib Require Import Lists.List.
 From Stdlib Require Import micromega.Lia.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import ATL Map Sets FrapWithoutSets Div Tactics.
@@ -22,9 +21,9 @@ From Lower Require Import
      ResultToArrayDelta ContextsAgree Pad ATLDeep.
 
 Open Scope string_scope.
-Local Hint Constructors eval_Zexpr eval_Bexpr eval_Sexpr size_of.
+Local Hint Constructors eval_Zexpr eval_Bexpr eval_Sexpr size_of : core.
 Local Hint Resolve
-      eval_Zexprlist_includes_valuation includes_add_new None_dom_lookup.
+      eval_Zexprlist_includes_valuation includes_add_new None_dom_lookup : core.
 
 Lemma eval_Zexpr_Z_eval_Zexpr' v x xz :
   eval_Zexpr_Z v x = Some xz ->
@@ -330,7 +329,7 @@ Proof.
      cases k.
      2: { eapply IHeval_expr1 in H19.
           cases (reindexer
-                   (((! i ! - lo)%z, (hi - lo)%z)
+                   (((ZVar i - lo)%z, (hi - lo)%z)
                       :: shape_to_index (result_shape_Z r)
                       (shape_to_vars (result_shape_Z r)))).
           { eapply reindexer_not_empty_vars_in_index in Heq0; try apply Hrdx.
@@ -351,7 +350,7 @@ Proof.
                                (partial_interpret_reindexer
                                   (fun l =>
                                      reindexer
-                                       (((! i ! - lo)%z,(hi - lo)%z) :: l))
+                                       (((ZVar i - lo)%z,(hi - lo)%z) :: l))
                                   (result_shape_Z r)
                                   (v $+ (i, loz0))) r)))).
             rewrite lookup_add_eq in * by auto.
@@ -474,7 +473,7 @@ Proof.
      cases ll.
      2: { eapply IHeval_expr1 in H19.
           cases (reindexer
-                   (((! i ! - lo)%z, (hi - lo)%z)
+                   (((ZVar i - lo)%z, (hi - lo)%z)
                       :: shape_to_index (result_shape_Z r)
                       (shape_to_vars (result_shape_Z r)))).
           { eapply reindexer_not_empty_vars_in_index in Heq0; try apply Hrdx.
@@ -495,7 +494,7 @@ Proof.
                                (partial_interpret_reindexer
                                   (fun l =>
                                      reindexer
-                                       (((! i ! - lo)%z,(hi - lo)%z) :: l))
+                                       (((ZVar i - lo)%z,(hi - lo)%z) :: l))
                                   (result_shape_Z r)
                                   (v $+ (i, loz0))) r)))).
             rewrite lookup_add_eq in * by auto.
@@ -617,7 +616,7 @@ Proof.
      cases rr.
           2: { eapply IHeval_expr1 in H19.
           cases (reindexer
-                   (((! i ! - lo)%z, (hi - lo)%z)
+                   (((ZVar i - lo)%z, (hi - lo)%z)
                       :: shape_to_index (result_shape_Z r)
                       (shape_to_vars (result_shape_Z r)))).
           { eapply reindexer_not_empty_vars_in_index in Heq0; try apply Hrdx.
@@ -638,7 +637,7 @@ Proof.
                                (partial_interpret_reindexer
                                   (fun l =>
                                      reindexer
-                                       (((! i ! - lo)%z,(hi - lo)%z) :: l))
+                                       (((ZVar i - lo)%z,(hi - lo)%z) :: l))
                                   (result_shape_Z r)
                                   (v $+ (i, loz0))) r)))).
             rewrite lookup_add_eq in * by auto.
@@ -759,7 +758,7 @@ Proof.
 
           eapply IHeval_expr1 in H19.
           cases (reindexer
-                   (((! i ! - lo)%z, (hi - lo)%z)
+                   (((ZVar i - lo)%z, (hi - lo)%z)
                       :: shape_to_index (result_shape_Z r)
                       (shape_to_vars (result_shape_Z r)))).
           { eapply reindexer_not_empty_vars_in_index in Heq0; try apply Hrdx.
@@ -780,7 +779,7 @@ Proof.
                                (partial_interpret_reindexer
                                   (fun l =>
                                      reindexer
-                                       (((! i ! - lo)%z,(hi - lo)%z) :: l))
+                                       (((ZVar i - lo)%z,(hi - lo)%z) :: l))
                                   (result_shape_Z r)
                                   (v $+ (i, loz0))) r)))).
             rewrite lookup_add_eq in * by auto.
@@ -3304,7 +3303,7 @@ Proof.
                unfold tensor_to_array_delta_by_indices. simpl.
                rewrite dom_empty. split; intros. sets.
                eapply lookup_Some_dom in Heq. sets. apply Hrdx. }
-          cases (reindexer [((! "?" !)%z, (| 0 | + k)%z)]).
+          cases (reindexer [(ZVar "?", (ZLit 0 + k)%z)]).
           eapply reindexer_not_empty_vars_in_index in Heq1. propositional.
           apply Hrdx. simpl. intro. cups_empty.
           invs'. subst. unfold lookup_total. rewrite Heq.
@@ -3516,7 +3515,7 @@ Proof.
                apply Hrdx. lia. apply Hrdx. auto.
                apply Henv. apply Hrdx. apply Hrdx. }
           
-          cases (reindexer [((! "?" ! + k)%z, (| 0 | + k)%z)]).
+          cases (reindexer [((ZVar "?" + k)%z, (ZLit 0 + k)%z)]).
           eapply reindexer_not_empty_vars_in_index in Heq1. propositional.
           apply Hrdx. simpl. intro. cups_empty.
           invs'. subst. unfold lookup_total. rewrite Heq.

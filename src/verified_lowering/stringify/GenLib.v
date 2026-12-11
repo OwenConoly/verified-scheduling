@@ -50,7 +50,7 @@ Fixpoint shape_context_of (names : list arg_spec) :=
   match names with
   | [] => $0
   | Z_arg _ :: names' => shape_context_of names'
-  | T_arg x sh :: names' => shape_context_of names' $+ (x, sh)
+  | T_arg x sh :: names' => (shape_context_of names') $+ (x, sh)
   end.
 
 Ltac lower' e names :=
@@ -228,7 +228,7 @@ Goal forall (n m : nat) (l : list (list R)),
   0 < m ->
   consistent l (n, (m, tt)) ->
     ((Truncr
-        (Z.of_nat 64 * Z.of_nat (n - 1 - 1) // (Z.of_nat 64) -
+        (Z.of_nat 64 * (Z.of_nat (n - 1 - 1) // (Z.of_nat 64)) -
            Z.of_nat (n - 1 - 1))
           (flatten
              (
@@ -236,7 +236,7 @@ Goal forall (n m : nat) (l : list (list R)),
                 Z.of_nat (n - 1 - 1) // (Z.of_nat 64) ]
                transpose
                  (Truncr
-                    (Z.of_nat 64 * Z.of_nat (m - 1 - 1) // (Z.of_nat 64) -
+                    (Z.of_nat 64 * (Z.of_nat (m - 1 - 1) // (Z.of_nat 64)) -
                      Z.of_nat (m - 1 - 1))
                     (flatten
                        (GEN [ i0 < Z.of_nat (m - 1 - 1) // (Z.of_nat 64) ]

@@ -15,7 +15,6 @@ Import ListNotations.
 Require Import Ltac2.Ltac2.
 Require Import Ltac2.Option.
 
-Set Warnings "-omega-is-deprecated,-deprecated".
 
 From ATL Require Import ATL Common CommonTactics Div.
 From Codegen Require Import IdentParsing NatToString IntToString Normalize.
@@ -486,6 +485,8 @@ Ltac wrap_gets sh :=
              , " + ("++m++" * "++i++")"++accum
              , "}"::tails))
   end.
+
+Scheme All for list.
 
 Inductive indty :=
 | TUP : string -> string -> indty

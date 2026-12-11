@@ -26,6 +26,7 @@ Definition im2col B K W C RR (w x : (list (list (list R)))) :=
     SUM [ r < RR ]
     (w _[ k ; c ; r ] * x _[ n ; c ; p + r ])%R.
 
+Create HintDb examples.
 Hint Unfold im2col im2colmini : examples.  
 
 Section Mini.

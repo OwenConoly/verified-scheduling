@@ -19,6 +19,7 @@ Definition matmul A B C (m1 m2 : (list (list R))) :=
       SUM [ k < B ]
       (m1 _[i;k] * m2 _[k;j])%R.
 
+Create HintDb examples.
 Hint Unfold matmul : examples.
 
 Section Tile.

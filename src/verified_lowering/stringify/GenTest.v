@@ -15,7 +15,6 @@ Import ListNotations.
 Require Import Ltac2.Ltac2.
 Require Import Ltac2.Option.
 
-Set Warnings "-omega-is-deprecated,-deprecated".
 
 From ATL Require Import ATL Common CommonTactics Div.
 From Examples Require Import GatherScatter Convolution Im2col Blur TensorAdd Matmul.

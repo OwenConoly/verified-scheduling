@@ -13,7 +13,6 @@ From Stdlib Require Import Setoids.Setoid.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 From Stdlib Require Import Classes.Morphisms.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 
 Import ListNotations.
 
@@ -111,6 +110,7 @@ Ltac ttt e :=
     end.
 
 Hint Extern 0 (0 < length (_ :: _)) => simpl; lia : crunch.
+Create Rewrite HintDb reds.
 Hint Rewrite iverson_bin_distr @collapse_iverson : reds.
 Hint Rewrite andb_false_r andb_false_l : reds.      
 

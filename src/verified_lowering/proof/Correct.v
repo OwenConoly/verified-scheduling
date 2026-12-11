@@ -11,7 +11,6 @@ From Stdlib Require Import Lists.List.
 From Stdlib Require Import micromega.Lia.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import ATL Map Sets FrapWithoutSets Div Tactics.
@@ -23,9 +22,9 @@ From Lower Require Import
      LowerExists LowerCorrect.
 
 Open Scope string_scope.
-Local Hint Constructors eval_Zexpr eval_Bexpr eval_Sexpr size_of.
+Local Hint Constructors eval_Zexpr eval_Bexpr eval_Sexpr size_of : core.
 Local Hint Resolve
-      eval_Zexprlist_includes_valuation includes_add_new None_dom_lookup.
+      eval_Zexprlist_includes_valuation includes_add_new None_dom_lookup : core.
 
 Hint Resolve no_dup_var_generation no_dup_mesh_grid
      forall_map_not_in_index forall_map_not_in_dom

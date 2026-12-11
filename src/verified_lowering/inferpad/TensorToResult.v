@@ -14,7 +14,7 @@ Import ListNotations.
 From ATL Require Import Common Map Sets FrapWithoutSets Div Tactics ATL.
 From Lower Require Import Zexpr Bexpr Array Range Sexpr ListMisc
   VarGeneration Constant ATLDeep Result.
-Notation S := Datatypes.S.
+Abbreviation S := Datatypes.S.
 
 Ltac specialize' H :=
   let hyp := fresh "hyp" in

@@ -19,7 +19,7 @@ Open Scope Z_scope.
 
 Definition div_ceil (n d : Z) : Z := (n + d - 1) / d.
   
-Notation "a // b" := (div_ceil a b) (at level 10, left associativity).
+Notation "a // b" := (div_ceil a b) (at level 40, left associativity).
 
 Theorem zero_div : forall n, 0 < n -> 0 // n = 0.
 Proof.
@@ -29,11 +29,11 @@ Proof.
 Qed.
 
 Theorem div_zero : forall n, n // 0 = 0.
-Proof.  intros. unfold div_ceil. apply Zdiv_0_r. Qed.
+Proof.  intros. unfold div_ceil. apply Z.div_0_r. Qed.
 
 Definition div_ceil_n (n d : nat) : nat := ((n + d - 1) / d)%nat.
 
-Notation "a //n b" := (div_ceil_n a b) (at level 10, left associativity).
+Notation "a //n b" := (div_ceil_n a b) (at level 40, left associativity).
 Arguments div_ceil_n : simpl never.
 
 Theorem of_nat_div_distr : forall n c,
@@ -438,7 +438,7 @@ Proof.
   assert ((m mod k = 0)%Z \/ (0 < m mod k)%Z) as [Heq | Hgt]by lia.
   {
     assert (k <> 0)%Z as Hk_nzero by lia.
-    pose proof (Znumtheory.Zmod_divide m k Hk_nzero Heq).
+    pose proof (proj1 (Z.mod_divide m k Hk_nzero) Heq).
     right.
     assert (k = 1 \/ 1 < k)%Z as [Hk_eq1 | Hk_gt1] by lia.
     {

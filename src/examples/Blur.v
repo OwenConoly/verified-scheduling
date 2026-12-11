@@ -15,6 +15,7 @@ Definition pipeline {X} `{TensorElem X}
            n (f : list X) :=
   tlet buf := GEN [ i < n ] f _[i] in
         GEN [ i < n ] (|[ 0 <=? i-1 ]| buf _[i-1]) <+> buf _[i].
+Create HintDb examples.
 Hint Unfold pipeline : examples.
 
 Section Pipeline.
@@ -410,6 +411,8 @@ Section total_tiled.
     wrapid @trunc_r_pad_r_id around (GEN [ _ < n_k+1 ]
                                     |[ 1 <=? _ ]| GEN [ _ < m_k ] _)
       with 1.
+    assert (Htr : forall k (v : list (list X)), gen (Z.of_nat k) (fun i => v _[ i ]) = trunc_r k v) by reflexivity.
+    rw Htr. clear Htr.
     rw^ @tlet_f_bound_body.
     inline pad_r.
     rw^ @get_gen_some.

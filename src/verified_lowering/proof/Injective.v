@@ -857,7 +857,7 @@ Lemma eq_partial_interpret_reindexer_eval_0 :
     (hiz - loz)%Z = Z.of_nat (Datatypes.length (r::r0)) ->  
    partial_interpret_reindexer
      (fun l0 : list (Zexpr * Zexpr) =>
-        reindexer (((! i ! - lo)%z,
+        reindexer (((ZVar i - lo)%z,
                      (hi - lo)%z) :: l0))
      (map Z.of_nat (filter_until (result_shape_nat r) 0)) 
      (v $+ (i, loz)) args1 =
@@ -1007,7 +1007,7 @@ Lemma partial_injective_cons_reindexer :
     partial_injective
       (partial_interpret_reindexer
          (fun l0 : list (Zexpr * Zexpr) =>
-            reindexer (((! i ! - lo)%z, (hi - lo)%z) :: l0)) 
+            reindexer (((ZVar i - lo)%z, (hi - lo)%z) :: l0)) 
          (result_shape_Z r) (v $+ (i, loz)))
       (filter
          (fun x =>
@@ -1021,7 +1021,7 @@ Proof.
   unfold partial_injective. propositional.
   cases (partial_interpret_reindexer
           (fun l0 : list (Zexpr * Zexpr) =>
-             reindexer (((! i ! - lo)%z, (hi - lo)%z) :: l0))
+             reindexer (((ZVar i - lo)%z, (hi - lo)%z) :: l0))
           (map Z.of_nat (filter_until (result_shape_nat r) 0)) 
           (v $+ (i, loz)) args1).
   + left.
@@ -1298,7 +1298,7 @@ Lemma constant_partial_reindexer_subseteq :
                  (map
                     (partial_interpret_reindexer
                        (fun l0 : list (Zexpr * Zexpr) =>
-                          reindexer (((! i ! - lo)%z, (hi - lo)%z) :: l0)) 
+                          reindexer (((ZVar i - lo)%z, (hi - lo)%z) :: l0)) 
                        (result_shape_Z r)
                        (v $+ (i, loz)))
                     (filter
@@ -1545,7 +1545,7 @@ Lemma eq_partial_interpret_reindexer_eval_cons0 :
     partial_interpret_reindexer
       (fun l : list (Zexpr * Zexpr) =>
          reindexer
-           (((|0|)%z,(|Z.of_nat (Datatypes.S (length r2)) |)%z) :: l))
+           ((ZLit 0,ZLit (Z.of_nat (Datatypes.S (length r2)))) :: l))
       (map Z.of_nat (filter_until (result_shape_nat r1) 0)) v args1 =
       partial_interpret_reindexer
         reindexer
@@ -1578,7 +1578,6 @@ Proof.
   rewrite map_fold_left_subst_var_in_Z_tup_reindexer; eauto with reindexers.
   symmetry.
   rewrite map_fold_left_subst_var_in_Z_tup_reindexer; eauto with reindexers.
-  2: { eapply forall_map_not_in_index; eauto. }
   symmetry.
   simpl.
   repeat rewrite fold_left_subst_var_in_Z_tup_ZLit.
@@ -1715,7 +1714,7 @@ Lemma partial_injective_eval_cons0 : forall x1 xs1 reindexer v,
     (partial_interpret_reindexer
        (fun l : list (Zexpr * Zexpr) =>
         reindexer
-          (((| 0 |)%z, (| Z.of_nat (Datatypes.length (x1 :: xs1)) |)%z) :: l))
+          ((ZLit 0, ZLit (Z.of_nat (Datatypes.length (x1 :: xs1)))) :: l))
        (result_shape_Z x1) v)
     (filter (fun x : list Z => negb (is_None (result_lookup_Z_option x x1)))
             (mesh_grid (result_shape_Z x1))).

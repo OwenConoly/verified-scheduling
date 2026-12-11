@@ -15,7 +15,6 @@ From Stdlib Require Import QArith.
 
 Import ListNotations.
 
-Set Warnings "-omega-is-deprecated,-deprecated".
 
 From ATL Require Import Div.
 From Codegen Require Import IdentParsing NatToString IntToString.

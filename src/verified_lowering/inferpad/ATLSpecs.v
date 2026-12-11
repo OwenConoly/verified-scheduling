@@ -14,7 +14,7 @@ From Lower Require Import Zexpr Bexpr Array Range Sexpr ListMisc
   Constant ATLDeep Result.
 From Inferpad Require Import NatToString TensorToResult ATLPhoas PhoasToDeep.
 
-Notation S := Datatypes.S.
+Abbreviation S := Datatypes.S.
 
 Local Set Default Goal Selector "!".
 

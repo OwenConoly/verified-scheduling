@@ -11,7 +11,6 @@ From Stdlib Require Import Lists.List.
 From Stdlib Require Import micromega.Lia.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import ATL Map Sets FrapWithoutSets Div Tactics.
@@ -249,7 +248,7 @@ vars_of_reindexer (reindexer []) \subseteq dom v ->
        (tensor_to_array_delta
           (partial_interpret_reindexer
              (fun l5 : list (Zexpr * Zexpr) =>
-              reindexer (((! i ! - lo)%z, (hi - lo)%z) :: l5)) 
+              reindexer (((ZVar i - lo)%z, (hi - lo)%z) :: l5)) 
              (result_shape_Z r) (v $+ (i, loz))) r))) p
     (shift_top_dim_reindexer reindexer) (V l) v asm.
 Proof.
@@ -369,7 +368,7 @@ vars_of_reindexer (reindexer []) \subseteq dom v ->
     nondestructivity st h p reindexer (V (r :: l)) v asm ->
   nondestructivity st h p
     (fun l3 : list (Zexpr * Zexpr) =>
-     reindexer (((! i ! - lo)%z, (hi - lo)%z) :: l3)) r
+     reindexer (((ZVar i - lo)%z, (hi - lo)%z) :: l3)) r
     (v $+ (i, loz)) asm.
 Proof.
   intros ? ? ? ? ? ? ? ? ? ? ? ? ? ? Hlohi Hidom Hsubstring
@@ -551,11 +550,11 @@ eval_Zexpr $0 dim2 dim2z ->
        | [] => l6
        | (v0, d) :: xs =>
            ((v0 + match sizeof e1 with
-                  | [] => | 0 |
+                  | [] => ZLit 0
                   | n :: _ => n
                   end)%z,
            (d + match sizeof e1 with
-                | [] => | 0 |
+                | [] => ZLit 0
                 | n :: _ => n
                 end)%z) :: xs
        end) (V l2) v asm.
@@ -2236,7 +2235,7 @@ Lemma well_formed_reindexer_eval_cons0 :
     result_has_shape (V (r1 :: r2)) (result_shape_nat (V (r1 :: r2))) ->
     well_formed_reindexer
       (fun l => reindexer
-                  (((|0|)%z,(| Z.of_nat (Datatypes.S (length r2)) |)%z)::l))
+                  ((ZLit 0,ZLit (Z.of_nat (Datatypes.S (length r2))))::l))
       v r1 st h o a.
 Proof.
   intros. decomp_well_formed_reindexer. propositional.
@@ -2290,7 +2289,7 @@ Lemma well_formed_reindexer_shift_top_dim_reindexer :
             (tensor_to_array_delta
                (partial_interpret_reindexer
                   (fun l5 : list (Zexpr * Zexpr) =>
-                   reindexer (((! i ! - lo)%z, (hi - lo)%z) :: l5))
+                   reindexer (((ZVar i - lo)%z, (hi - lo)%z) :: l5))
                   (result_shape_Z x1) (v $+ (i, loz))) x1))) o a.
 Proof. 
   intros. decomp_well_formed_reindexer.
@@ -2588,7 +2587,7 @@ Lemma well_formed_reindexer_eval0 :
     ~ contains_substring "?" i ->
     well_formed_reindexer
       (fun l0 : list (Zexpr * Zexpr) =>
-         reindexer (((! i ! - lo)%z,
+         reindexer (((ZVar i - lo)%z,
                       (hi - lo)%z) :: l0))
       (v $+ (i, loz)) x1 st h o a.
 Proof.

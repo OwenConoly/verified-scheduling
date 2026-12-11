@@ -11,7 +11,6 @@ From Stdlib Require Import Lists.List.
 From Stdlib Require Import micromega.Lia.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import ATL Map Sets FrapWithoutSets Div Tactics.
@@ -22,7 +21,7 @@ From Lower Require Import ATLDeep Zexpr Bexpr Array Range Sexpr Result ListMisc
 Open Scope string_scope.
 
 Local Hint Resolve
-      eval_Zexprlist_includes_valuation includes_add_new None_dom_lookup.
+      eval_Zexprlist_includes_valuation includes_add_new None_dom_lookup : core.
 
 Lemma option_eq_dec {X} :
   (forall (a b :X), {a = b} + {a <> b }) ->
@@ -593,7 +592,7 @@ Lemma tensor_to_array_delta_cons :
         (tensor_to_array_delta
            (partial_interpret_reindexer
               (fun l0 => reindexer
-                           (((! i ! - lo)%z,
+                           (((ZVar i - lo)%z,
                               (hi - lo)%z) :: l0))
               (result_shape_Z r)
               (v $+ (i, loz))) r) =
@@ -881,7 +880,7 @@ Lemma tensor_to_array_delta_cons0 : forall reindexer x1 xs1 v,
       tensor_to_array_delta
         (partial_interpret_reindexer
            (fun l =>
-              reindexer (((|0|, | Z.of_nat (length (x1::xs1))|)%z)::l))
+              reindexer (((ZLit 0, ZLit (Z.of_nat (length (x1::xs1))))%z)::l))
            (result_shape_Z x1) v) x1.
 Proof.
   intros ? ? ? ?.
@@ -1434,8 +1433,8 @@ Proof.
       { eapply nonneg_bounds_includes; [|eassumption]. sets. }
       { eapply size_of_includes. 2: eassumption. sets. }
       pose proof (eval_expr_for_gen_result_has_shape
-                    n v ec i (lo+|1|)%z hi (loz0+1) hiz0 e l).
-      assert (eval_Zexpr_Z v (lo + | 1 |)%z = Some (loz0+1)%Z).
+                    n v ec i (lo+ZLit 1)%z hi (loz0+1) hiz0 e l).
+      assert (eval_Zexpr_Z v (lo + ZLit 1)%z = Some (loz0+1)%Z).
       simpl. eapply eval_Zexpr_Z_eval_Zexpr in Hhi. rewrite Hlo. eauto.
       assert ((hiz0 - (loz0 + 1))%Z = Z.of_nat n). lia.
       specialize (H ltac:(assumption) ltac:(assumption) ltac:(assumption) ltac:(assumption)).

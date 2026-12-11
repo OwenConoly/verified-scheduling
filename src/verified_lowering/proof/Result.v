@@ -85,6 +85,7 @@ Inductive result_has_shape' : list nat -> result -> Prop :=
   n = length xs ->
   Forall (result_has_shape' sh) xs ->
   result_has_shape' (n :: sh) (V xs).
+Register Scheme result_ind as ind_dep for result.
 
 Lemma result_has_shape'_iff r sh :
   result_has_shape' sh r <-> result_has_shape r sh.

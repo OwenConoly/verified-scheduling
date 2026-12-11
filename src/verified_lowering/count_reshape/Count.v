@@ -165,8 +165,8 @@ Definition gather_full_args :=
    Z_arg "B";
    Z_arg "K";
    Z_arg "RR";
-   T_arg "x" [!"RR"!; !"RR"!; !"RR"!]%z;
-   T_arg "w" [!"RR"!; !"RR"!; !"RR"!]%z].
+   T_arg "x" [ZVar "RR"; ZVar "RR"; ZVar "RR"];
+   T_arg "w" [ZVar "RR"; ZVar "RR"; ZVar "RR"]].
 
 Definition gather_full_precond :=
   fun W C B K RR (_ _ : dim_n 3) => (0 < C /\ 0 < W /\ W <= C /\ 0 < K /\ 0 < RR /\ 0 < B)%Z.

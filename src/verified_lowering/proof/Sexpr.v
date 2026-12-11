@@ -12,7 +12,6 @@ From Stdlib Require Import QArith.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 From Stdlib Require Import Reals.Reals. Import Rdefinitions. Import RIneq.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import FrapWithoutSets Div Tactics.

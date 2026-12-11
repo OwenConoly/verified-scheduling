@@ -11,7 +11,6 @@ From Stdlib Require Import Lists.List.
 From Stdlib Require Import micromega.Lia.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import ATL Map Sets FrapWithoutSets Div Tactics.
@@ -22,10 +21,11 @@ Definition shift_top_dim_reindexer
            (reindexer : list (Zexpr * Zexpr) -> list (Zexpr * Zexpr)) :=
   fun l => match l with
            | (var,dim)::xs => reindexer
-                                ((var + | 1 |, dim + | 1 |)%z :: xs)
+                                ((var + ZLit 1, dim + ZLit 1)%z :: xs)
            | _ => reindexer l
            end.
 
+Create HintDb reindexers.
 Hint Resolve no_dup_var_generation no_dup_mesh_grid
      forall_map_not_in_index forall_map_not_in_dom
      not_In_var_map2 not_In_var_map

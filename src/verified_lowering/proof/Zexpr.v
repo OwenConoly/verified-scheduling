@@ -9,7 +9,6 @@ From Stdlib Require Import micromega.Lia.
 
 From Stdlib Require Import Logic.FunctionalExtensionality.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import FrapWithoutSets Div Tactics.
@@ -28,7 +27,7 @@ Inductive Zexpr :=
 | ZMod (a b : Zexpr)
 | ZLit (a : Z)
 | ZVar (x : string).
-#[export] Hint Constructors Zexpr.
+#[export] Hint Constructors Zexpr : core.
 
 Declare Scope zexpr.
 Notation "a + b" := (ZPlus a b) : zexpr.
@@ -37,8 +36,6 @@ Notation "a * b" := (ZTimes a b) : zexpr.
 Notation "a / b" := (ZDivf a b) : zexpr.
 Notation "a // b" := (ZDivc a b) : zexpr.
 Notation "a % b" := (ZMod a b) (at level 18) : zexpr.
-Notation "'|' a '|'" := (ZLit a) (at level 10) : zexpr.
-Notation "'!' a '!'" := (ZVar a) (at level 18) : zexpr.
 Delimit Scope zexpr with z.
 
 Fixpoint eval_Zexpr_Z (v : valuation) (e : Zexpr) : option Z :=
@@ -107,7 +104,7 @@ Inductive eval_Zexpr (v : valuation) : Zexpr -> Z -> Prop :=
 | EvalZVar : forall x z,
     v $? x = Some z ->
     eval_Zexpr v (ZVar x) z.
-#[export] Hint Constructors eval_Zexpr.
+#[export] Hint Constructors eval_Zexpr : core.
 
 Lemma eval_Zexpr_includes_valuation : forall v l0 zs,
     eval_Zexpr v l0 zs ->
@@ -194,7 +191,7 @@ Fixpoint flatten_shape_index (sh : list Zexpr) (i : list Zexpr) :=
 
 Arguments flatten_shape_index : simpl nomatch.
 
-Notation eval_Zexprlist v := (Forall2 (eval_Zexpr v)).
+Abbreviation eval_Zexprlist v := (Forall2 (eval_Zexpr v)).
 
 Definition eq_Z_index_list :=
   Forall2 eq_zexpr.
@@ -344,7 +341,7 @@ Proof.
   induct z1; intros; subst; unfold eq_zexpr; split;
     try intros; try invert H; eq_eval_Z; try reflexivity.
 Qed.
-#[export] Hint Resolve eq_zexpr_id.
+#[export] Hint Resolve eq_zexpr_id : core.
 
 Lemma eq_zexpr_mul : forall x1 x2 y1 y2,
     eq_zexpr x1 x2 ->
@@ -474,7 +471,7 @@ Proof.
 Qed.
 
 Lemma eq_zexpr_add_0_r : forall e,
-    eq_zexpr e (e + | 0 |)%z.
+    eq_zexpr e (e + ZLit 0)%z.
 Proof.
   intros.
   unfold eq_zexpr. propositional.
@@ -484,7 +481,7 @@ Proof.
 Qed.
 
 Lemma eq_zexpr_mul_1_r : forall e,
-    eq_zexpr e (e * | 1 |)%z.
+    eq_zexpr e (e * ZLit 1)%z.
 Proof.
   intros.
   unfold eq_zexpr. propositional.
@@ -494,7 +491,7 @@ Proof.
 Qed.
 
 Lemma eq_zexpr_mul_1_l : forall e,
-    eq_zexpr e (| 1 | * e)%z.
+    eq_zexpr e (ZLit 1 * e)%z.
 Proof.
   intros.
   unfold eq_zexpr. propositional.
@@ -533,7 +530,7 @@ Proof.
 Qed.
 
 Lemma eq_zexpr_add_sub_id : forall x y,
-    eq_zexpr (x + | y | - | y |)%z x.
+    eq_zexpr (x + ZLit y - ZLit y)%z x.
 Proof.
   unfold eq_zexpr. propositional.
   - invsZ. eq_eval_Z.
@@ -1660,7 +1657,7 @@ Qed.
 
 Lemma eq_eval_Zexpr_partially_eval_Zexpr : forall e v x,
     eval_Zexpr v e x ->
-    eq_zexpr (partially_eval_Zexpr v e) (| x |)%z.
+    eq_zexpr (partially_eval_Zexpr v e) (ZLit x).
 Proof.
   induct 1; simpl in *.
   - eapply eq_zexpr_transitivity.
@@ -1692,7 +1689,7 @@ Proof.
 Qed.
 
 Lemma eq_zexpr_div_literal : forall x y,
-    eq_zexpr (|x| / |y|)%z (| x/ y |)%z.
+    eq_zexpr (ZLit x / ZLit y)%z (ZLit (x/ y)).
 Proof.
   unfold eq_zexpr.
   propositional. invert H.
@@ -1700,7 +1697,7 @@ Proof.
   eauto. invert H. eauto.
 Qed.
 Lemma eq_zexpr_divc_literal : forall x y,
-    eq_zexpr (|x| // |y|)%z (| div_ceil x y |)%z.
+    eq_zexpr (ZLit x // ZLit y)%z (ZLit (div_ceil x y)).
 Proof.
   unfold eq_zexpr.
   propositional. invert H.
@@ -1708,7 +1705,7 @@ Proof.
   eauto. invert H. eauto.
 Qed.
 Lemma eq_zexpr_mod_literal : forall x y,
-    eq_zexpr (ZMod (|x|)%z  (|y|)%z) (| Z.modulo x y |)%z.
+    eq_zexpr (ZMod (ZLit x)  (ZLit y)) (ZLit (Z.modulo x y)).
 Proof.
   unfold eq_zexpr.
   propositional. invert H.
@@ -1717,7 +1714,7 @@ Proof.
 Qed.
 
 Lemma eq_zexpr_sub_literal : forall x y,
-    eq_zexpr (|x| - |y|)%z (| x - y |)%z.
+    eq_zexpr (ZLit x - ZLit y)%z (ZLit (x - y)).
 Proof.
   unfold eq_zexpr.
   propositional. invert H.
@@ -1726,7 +1723,7 @@ Proof.
 Qed.
 
 Lemma eq_zexpr_add_literal : forall x y,
-    eq_zexpr (|x| + |y|)%z (| x + y |)%z.
+    eq_zexpr (ZLit x + ZLit y)%z (ZLit (x + y)).
 Proof.
   unfold eq_zexpr.
   propositional. invert H.
@@ -1735,7 +1732,7 @@ Proof.
 Qed.
 
 Lemma eq_zexpr_mul_literal : forall x y,
-    eq_zexpr (|x| * |y|)%z (| x * y |)%z.
+    eq_zexpr (ZLit x * ZLit y)%z (ZLit (x * y)).
 Proof.
   unfold eq_zexpr.
   propositional. invert H.
@@ -1836,7 +1833,7 @@ Proof.
 Qed.
 
 Lemma eval_Zexpr_Z_fold_left_ZTimes_ZLit : forall sh z1 v,
-    eval_Zexpr_Z v (fold_left ZTimes (map ZLit sh) (| z1 |)%z) =
+    eval_Zexpr_Z v (fold_left ZTimes (map ZLit sh) (ZLit z1)) =
       Some (fold_left (Z.mul) sh z1).
 Proof.
   induct sh; intros.
@@ -2007,7 +2004,7 @@ Lemma fold_left_subst_var_in_Z_tup_ZLit :
     fold_left
     (fun (a0 : Zexpr * Zexpr) (t0 : var * Z) =>
      subst_var_in_Z_tup (fst t0) (snd t0) a0) (combine vars x)
-    ((| z |)%z, | z0 |%z) = ((| z |)%z, | z0 |%z).
+    (ZLit z, ZLit z0) = (ZLit z, ZLit z0).
 Proof.
   induct vars; intros.
   - reflexivity.
@@ -2569,7 +2566,7 @@ Qed.
 
 Lemma eval_empty_eq_zexpr x xz :
   eval_Zexpr $0 x xz ->
-  eq_zexpr x (| xz |)%z.
+  eq_zexpr x (ZLit xz).
 Proof.
   intros H. cbv [eq_zexpr].
   - split.
@@ -2606,8 +2603,8 @@ Proof.
 Qed.
 
 Lemma eq_zexpr_literal_subst_var_in_Zexpr : forall x xz v k,
-    eq_zexpr x (|xz|)%z ->
-    eq_zexpr (subst_var_in_Zexpr v k x) (|xz|)%z.
+    eq_zexpr x (ZLit xz) ->
+    eq_zexpr (subst_var_in_Zexpr v k x) (ZLit xz).
 Proof.
   unfold eq_zexpr. propositional; simpl in *.
   rewrite subst_var_in_Zexpr_id in H. eapply H0 in H. eauto.
@@ -2675,7 +2672,7 @@ Qed.
 
 Lemma vars_of_Zexpr_empty_eq_zexpr_eval_Zexpr_Z_total : forall n v,
   vars_of_Zexpr n = [] ->
-  eq_zexpr n (| eval_Zexpr_Z_total v n |)%z.
+  eq_zexpr n (ZLit (eval_Zexpr_Z_total v n)).
 Proof.
   unfold eq_zexpr.
   induct n; propositional.
@@ -3138,8 +3135,8 @@ Proof.
 Qed.
 
 Lemma eval_Zexpr_Z_total_ceil_div_distr : forall x y v,
-    eq_zexpr x (| eval_Zexpr_Z_total v x|)%z ->
-    eq_zexpr y (| eval_Zexpr_Z_total v y|)%z ->
+    eq_zexpr x (ZLit (eval_Zexpr_Z_total v x)) ->
+    eq_zexpr y (ZLit (eval_Zexpr_Z_total v y)) ->
     eval_Zexpr_Z_total v (x // y)%z =
       (eval_Zexpr_Z_total v x // (eval_Zexpr_Z_total v y))%Z.
 Proof.
@@ -3155,8 +3152,8 @@ Proof.
 Qed.
 
 Lemma eval_Zexpr_Z_total_sub_distr : forall x y v,
-    eq_zexpr x (| eval_Zexpr_Z_total v x|)%z ->
-    eq_zexpr y (| eval_Zexpr_Z_total v y|)%z ->
+    eq_zexpr x (ZLit (eval_Zexpr_Z_total v x)) ->
+    eq_zexpr y (ZLit (eval_Zexpr_Z_total v y)) ->
     eval_Zexpr_Z_total v (x - y)%z =
       (eval_Zexpr_Z_total v x - eval_Zexpr_Z_total v y)%Z.
 Proof.
@@ -3172,8 +3169,8 @@ Proof.
 Qed.
 
 Lemma eval_Zexpr_Z_total_mul_distr : forall x y v,
-    eq_zexpr x (| eval_Zexpr_Z_total v x|)%z ->
-    eq_zexpr y (| eval_Zexpr_Z_total v y|)%z ->
+    eq_zexpr x (ZLit (eval_Zexpr_Z_total v x)) ->
+    eq_zexpr y (ZLit (eval_Zexpr_Z_total v y)) ->
     eval_Zexpr_Z_total v (x * y)%z =
       (eval_Zexpr_Z_total v x * eval_Zexpr_Z_total v y)%Z.
 Proof.
@@ -3186,8 +3183,8 @@ Proof.
 Qed.
 
 Lemma eval_Zexpr_Z_total_add_distr : forall x y v,
-    eq_zexpr x (| eval_Zexpr_Z_total v x|)%z ->
-    eq_zexpr y (| eval_Zexpr_Z_total v y|)%z ->
+    eq_zexpr x (ZLit (eval_Zexpr_Z_total v x)) ->
+    eq_zexpr y (ZLit (eval_Zexpr_Z_total v y)) ->
     eval_Zexpr_Z_total v (x + y)%z =
       (eval_Zexpr_Z_total v x + eval_Zexpr_Z_total v y)%Z.
 Proof.

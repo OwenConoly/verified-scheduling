@@ -10,7 +10,6 @@ From Stdlib Require Import Strings.String.
 From Stdlib Require Import Lists.List.
 From Stdlib Require Import micromega.Lia.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import Map Sets FrapWithoutSets Div Tactics.
@@ -318,7 +317,7 @@ Proof. sets. Qed.
 
 Lemma array_add_add_singleton : forall arr1 arr2 k r1 r2,
     array_add (arr1 $+ (k,r1)) (arr2 $+ (k,r2)) =
-      array_add arr1 arr2 $+ (k,(r1+r2)%R).
+      (array_add arr1 arr2) $+ (k,(r1+r2)%R).
 Proof.
   intros. unfold array_add.
   apply fmap_ext. intros.
@@ -331,7 +330,7 @@ Proof.
   - rewrite lookup_merge. reflexivity.
 Qed.
 
-Local Hint Resolve includes_add_new None_dom_lookup.
+Local Hint Resolve includes_add_new None_dom_lookup : core.
 
 Lemma array_add_l : forall a b c,
     a = c ->
@@ -471,7 +470,7 @@ Qed.
 Lemma add_remove_comm {X Y} : forall arr (k1 k2 : X) (x : Y),
     (forall (k k' : X), k = k' \/ k <> k') ->
     k1 <> k2 ->
-    arr $+ (k1,x) $- k2 = arr $- k2 $+ (k1,x).
+    arr $+ (k1,x) $- k2 = (arr $- k2) $+ (k1,x).
 Proof.
   intros.
   apply fmap_ext. intros.
@@ -504,7 +503,7 @@ Qed.
 
 Lemma array_add_add_assoc : forall arr1 arr2 k x,
     ~ k \in dom arr2 ->
-    array_add (arr1 $+ (k,x)) arr2 = array_add arr1 arr2 $+ (k,x).
+    array_add (arr1 $+ (k,x)) arr2 = (array_add arr1 arr2) $+ (k,x).
 Proof.
   intros.
   unfold array_add.
@@ -533,7 +532,7 @@ Qed.
 
 Lemma array_add_add : forall arr1 arr2 k x1 x2,
     array_add (arr1 $+ (k,x1)) (arr2 $+ (k,x2)) =
-      array_add arr1 arr2 $+ (k,(x1+x2)%R).
+      (array_add arr1 arr2) $+ (k,(x1+x2)%R).
 Proof.
   intros. eapply fmap_ext. unfold array_add. intros.
   repeat rewrite lookup_merge.
@@ -544,7 +543,7 @@ Proof.
 Qed.    
 
 Lemma remove_add_overwrite {Y} : forall (m : fmap Z Y) k x,
-    m $- k $+ (k,x) = m $+ (k,x).
+    (m $- k) $+ (k,x) = m $+ (k,x).
 Proof.
   intros. eapply fmap_ext. intros.
   assert (k = k0 \/ k <> k0) by lia. propositional.

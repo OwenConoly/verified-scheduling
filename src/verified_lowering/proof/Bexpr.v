@@ -3,7 +3,6 @@ From Stdlib Require Import ZArith.Zdiv.
 From Stdlib Require Import ZArith.Int.
 From Stdlib Require Import ZArith.Znat.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 From ATL Require Import FrapWithoutSets.
 From Lower Require Import Zexpr.
 

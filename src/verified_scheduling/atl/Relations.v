@@ -124,7 +124,7 @@ Section trc.
   Hint Resolve trcEnd_trcLiteral trcLiteral_trcEnd : core.
 End trc.
 
-Notation "R ^*" := (trc R) (at level 0).
+Notation "R ^*" := (trc R) (at level 1).
 Notation "*^ R" := (trcEnd R) (at level 0).
 
 Hint Constructors trc : core.

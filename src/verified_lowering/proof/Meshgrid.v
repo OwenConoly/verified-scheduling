@@ -9,7 +9,6 @@ From Stdlib Require Import micromega.Lia.
 From Stdlib Require Import Reals.Reals. Import Rdefinitions. Import RIneq.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import FrapWithoutSets Div Tactics.
@@ -1298,7 +1297,7 @@ Proof.
        rewrite Nat2Z.id.
        cases (nth_error (split_result k l) (Z.to_nat z / k)).
        { cases z; cases r; auto. simpl Z.to_nat.
-         rewrite mod_0_l by lia. reflexivity.
+         rewrite Div0.mod_0_l. reflexivity.
          rewrite <- (Z2Nat.id (_ mod _)%Z) in Heq0 by lia.
          rewrite Z2Nat.inj_mod in Heq0.
          rewrite Nat2Z.id in Heq0.
@@ -1310,8 +1309,8 @@ Proof.
   rewrite div_ceil_n_0. simpl. auto. lia.
   pose proof (nth_error_split_result (r::l) k (Z.to_nat 0)).
   rewrite <- H4. simpl Z.to_nat.
-  rewrite mod_0_l by lia. rewrite Z.mod_0_l by lia.
-  rewrite div_0_l by lia.
+  rewrite Div0.mod_0_l. rewrite Z.mod_0_l by lia.
+  rewrite Div0.div_0_l.
   cases (nth_error (split_result k (r::l)) 0); eauto. cases r0; eauto. lia.
   simpl. lia.
   cases l. rewrite nth_error_empty. unfold split_result. simpl.
@@ -1369,8 +1368,8 @@ Proof.
   cases (z * k + z0)%Z.
   3: { lia. }
   { cases l. rewrite nth_error_app2 in *. 2: simpl; lia.
-    simpl in H. rewrite mod_0_l in * by lia. rewrite sub_0_r in * by lia.
-    rewrite mod_same in * by lia. simpl in *. discriminate.
+    simpl in H. rewrite Div0.mod_0_l in *. rewrite sub_0_r in * by lia.
+    rewrite Div0.mod_same in *. simpl in *. discriminate.
     invert H4. lia. }
   pose proof H4. eapply result_has_shape_length in H4.
   assert (Z.pos p < m \/ m <= Z.pos p)%Z by lia. invert H6. auto.

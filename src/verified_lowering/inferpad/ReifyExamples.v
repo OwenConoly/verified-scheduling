@@ -209,7 +209,7 @@ Definition concat_test4_precond :=
 Definition concat_test4_args :=
   [Z_arg "n";
    Z_arg "m";
-   T_arg "l" [! "m" ! * ! "n" !]%z].
+   T_arg "l" [ZVar "m" * ZVar "n"]%z].
 
 Derive concat_test4_string in
   (let shallow_prog :=

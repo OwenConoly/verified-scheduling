@@ -20,6 +20,7 @@ Definition scatter_full B K W C x w :=
       GEN [ p < W ]
       |[ 0 <=? i-p ]|
       ( x _[n;c;i] * w _[k;c;i-p])%R.
+Create HintDb examples.
 Hint Unfold scatter_full : examples.
 
 Section Full.

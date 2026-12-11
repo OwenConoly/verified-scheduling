@@ -43,20 +43,20 @@ Open Scope Z_scope.
 
 Ltac unbool_hyp :=
   repeat match goal with                                             
-         | [ H : (_ <? _ = true)%nat |- _ ] => apply Nat.ltb_lt in H
-         | [ H : (_ <? _ = false)%nat |- _ ] => apply Nat.ltb_nlt in H
-         | [ H : (_ =? _ = true)%nat |- _ ] => apply Nat.eqb_eq in H
-         | [ H : (_ =? _ = false)%nat |- _ ] => apply Nat.eqb_neq in H
+         | [ H : ((_ <? _) = true)%nat |- _ ] => apply Nat.ltb_lt in H
+         | [ H : ((_ <? _) = false)%nat |- _ ] => apply Nat.ltb_nlt in H
+         | [ H : ((_ =? _) = true)%nat |- _ ] => apply Nat.eqb_eq in H
+         | [ H : ((_ =? _) = false)%nat |- _ ] => apply Nat.eqb_neq in H
 
          | [ H : (true = _) |- _ ] => symmetry in H
          | [ H : (false = _) |- _ ] => symmetry in H
-         | [ H : (_ =? _ = true)   |- _ ] => apply eqb_eq in H
-         | [ H : (_ =? _ = false)  |- _ ] => apply eqb_neq in H
-         | [ H : (_ <=? _ = true)  |- _ ] => apply Zbool.Zle_bool_imp_le in H
-         | [ H : (_ <=? _ = false) |- _ ] => apply leb_gt in H
-         | [ H : (_ <? _ = true)   |- _ ] => apply ltb_lt in H
-         | [ H : (_ <? _ = false)   |- _ ] => apply ltb_ge in H
-         | [ H : (_ <=? _ = false) |- _ ] => apply ltb_nlt in H
+         | [ H : ((_ =? _) = true)   |- _ ] => apply eqb_eq in H
+         | [ H : ((_ =? _) = false)  |- _ ] => apply eqb_neq in H
+         | [ H : ((_ <=? _) = true)  |- _ ] => apply Zbool.Zle_bool_imp_le in H
+         | [ H : ((_ <=? _) = false) |- _ ] => apply leb_gt in H
+         | [ H : ((_ <? _) = true)   |- _ ] => apply ltb_lt in H
+         | [ H : ((_ <? _) = false)   |- _ ] => apply ltb_ge in H
+         | [ H : ((_ <=? _) = false) |- _ ] => apply ltb_nlt in H
 
          | [ H : (_ && _ = true) |- _ ] => apply andb_true_iff in H;
                                            destruct H; unbool_hyp
@@ -71,13 +71,13 @@ Ltac unbool_goal :=
          | [ |- context[ (false =? true) ]] => fail 1
          | [ |- context[ (true =? false) ]] => fail 1
 
-         | [ |- context[(_ =? _ = true)] ] => rewrite eqb_eq
-         | [ |- context[(_ =? _ = false)] ] => rewrite eqb_neq
-         | [ |- context[(_ <=? _ = true)] ] => rewrite leb_le
-         | [ |- context[(_ <=? _ = false)] ] => rewrite leb_gt
-         | [ |- context[(_ <? _ = true)] ] => rewrite ltb_lt
-         | [ |- context[(_ <? _ = false)] ] => rewrite ltb_ge
-         | [ |- context[(_ <=? _ = false)] ] => rewrite ltb_nlt
+         | [ |- context[((_ =? _) = true)] ] => rewrite eqb_eq
+         | [ |- context[((_ =? _) = false)] ] => rewrite eqb_neq
+         | [ |- context[((_ <=? _) = true)] ] => rewrite leb_le
+         | [ |- context[((_ <=? _) = false)] ] => rewrite leb_gt
+         | [ |- context[((_ <? _) = true)] ] => rewrite ltb_lt
+         | [ |- context[((_ <? _) = false)] ] => rewrite ltb_ge
+         | [ |- context[((_ <=? _) = false)] ] => rewrite ltb_nlt
 
          | [ |- context[(_ && _)]] => rewrite andb_true_iff
          | [ |- ?A = ?B ] => rewrite (bool_prop A B)

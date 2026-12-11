@@ -11,7 +11,6 @@ From Stdlib Require Import Lists.List.
 From Stdlib Require Import micromega.Lia.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import ATL Map Sets FrapWithoutSets Div Tactics.
@@ -1809,9 +1808,9 @@ Proof.
              eapply add_mod_div_bound. lia.
              cases ((c mod kk + (kk - mm mod kk) mod kk) / kk).
              enough (c / kk <= mm / kk) by lia.
-             eapply div_le_mono. lia. lia.
+             eapply Div0.div_le_mono. lia.
              enough (c / kk <= mm / kk) by lia.
-             eapply div_le_mono. lia. lia.
+             eapply Div0.div_le_mono. lia.
              cases (mm //n kk - mm / kk).
              eapply mod_0_iff_ceil_sub_floor_0 in Heq0. lia. lia.
              pose proof (ceil_sub_floor_le_1 mm kk). lia. }
@@ -1828,7 +1827,7 @@ Proof.
              rewrite mul_comm. rewrite div_add_l by lia.
              pose proof (add_mod_div_bound c (kk- mm mod kk) kk).
              assert (c <= mm) as Hcmm by lia.
-             eapply div_le_mono with (c:=kk) in Hcmm. 2: lia.
+             eapply Div0.div_le_mono with (c:=kk) in Hcmm.
              lia.
         }
         rewrite <- add_sub_swap by lia.
@@ -1838,16 +1837,16 @@ Proof.
         2: { cases (mm //n kk - mm / kk).
              eapply mod_0_iff_ceil_sub_floor_0 in Heq1. lia. lia.
              pose proof (ceil_sub_floor_le_1 mm kk). lia. }
-        rewrite add_sub. rewrite <- mod_eq. 2: lia.
+        rewrite add_sub. rewrite <- Div0.mod_eq.
         rewrite min_l.
-        2: { eapply mod_le. lia. }
+        2: { eapply Div0.mod_le. }
         erewrite map_nat_range_rec_extensionality.
         2: { intros ? (?&?). rewrite add_sub_assoc in *.
         2: { rewrite (Nat.div_mod_eq c kk). rewrite <- add_assoc.
              rewrite mul_comm. rewrite div_add_l by lia.
              pose proof (add_mod_div_bound c (kk- mm mod kk) kk).
              assert (c <= mm) as Hcmm by lia.
-             eapply div_le_mono with (c:=kk) in Hcmm. 2: lia. lia. }
+             eapply Div0.div_le_mono with (c:=kk) in Hcmm. lia. }
              rewrite <- add_sub_swap in * by lia.
              rewrite add_assoc in *.
              rewrite add_sub in *. rewrite minus_plus in *.
@@ -1869,7 +1868,7 @@ Proof.
                rewrite (Nat.div_mod_eq mm kk) at 2. lia. lia. }
           rewrite <- (rev_involutive (skipn _ _)).
           rewrite <- firstn_rev. simpl length. rewrite <- Heqmm.
-          rewrite <- mod_eq.
+          rewrite <- Div0.mod_eq.
           rewrite firstn_all2.
           2: { rewrite length_rev. rewrite length_firstn.
                pose proof (Nat.mod_upper_bound mm kk). lia. }
@@ -1877,7 +1876,7 @@ Proof.
           assert ((c + (kk - mm mod kk) mod kk) < kk \/
                     kk <= (c + (kk - mm mod kk) mod kk)) as H17 by lia.
           cases H17. eapply div_small_iff in H17. lia. lia.
-          rewrite <- (mod_id mm kk) in H17 at 1. lia. lia. lia. lia.
+          rewrite <- (mod_id mm kk) in H17 at 1. lia. lia. lia.
         - invert Hsh'''. eapply result_has_shape_result_shape_nat in H16.
           rewrite H16. rewrite <- gen_pad_filter_until_0.
           eapply Forall_repeat. eauto.
@@ -1937,10 +1936,10 @@ Proof.
           lia.
       }
       { (* k divides m *)
-        rewrite sub_0_r in *. rewrite mod_same by lia. rewrite add_0_r.
+        rewrite sub_0_r in *. rewrite Div0.mod_same. rewrite add_0_r.
         rewrite min_l.
         2: { eapply mod_0_iff_ceil_eq_floor_0 in Heq. rewrite Heq.
-             eapply div_le_mono. lia. lia. lia. }
+             eapply Div0.div_le_mono. lia. lia. }
         cases (c / kk). simpl. econstructor.
         rewrite succ_nat_range_rec_app_end. rewrite map_app.
         rewrite <- Heq0.
@@ -1952,9 +1951,9 @@ Proof.
         2: { eapply mod_0_iff_ceil_eq_floor_0 in Heq. rewrite Heq. auto.
              lia. }
         pose proof Heq as H17.
-        eapply div_exact in H17. rewrite <- H17.
+        eapply Div0.div_exact in H17. rewrite <- H17.
         rewrite (mul_comm _ (Datatypes.S _)). simpl.
-        rewrite sub_add_distr. 2: lia.
+        rewrite sub_add_distr.
         rewrite mul_comm.  rewrite <- Heq0.
         rewrite add_sub_assoc.
         rewrite minus_plus.
@@ -1970,7 +1969,7 @@ Proof.
              rewrite mul_comm.
              rewrite minus_plus.
              eapply mul_le_mono_l.
-             eapply div_le_mono. lia. lia. }
+             eapply Div0.div_le_mono. lia. }
 
         eapply forall_flatten_result_rev_all. rewrite rev_involutive.
         2: { eapply Forall_rev. eapply Forall_app.
@@ -2029,7 +2028,7 @@ Proof.
           eapply mul_le_mono_l with (p:=n0) in H12.
           cases (k0 mod n0).
           eapply mod_0_iff_ceil_eq_floor_0 in Heq2. lia. lia.
-          eapply div_exact in Heq1. lia. lia.
+          eapply Div0.div_exact in Heq1. lia.
         - cases (Datatypes.S (length l) //n n0 -
                    Datatypes.S (length l) /n0).
           eapply mod_0_iff_ceil_sub_floor_0 in Heq2. lia. lia.
@@ -2038,7 +2037,7 @@ Proof.
                     Datatypes.S (Datatypes.length l) / n0 + 1) by lia.
           exfalso.
           assert (k0 <= Datatypes.S (length l)) as H22 by lia.
-          eapply div_le_mono with (c:=n0) in H22. lia. lia.
+          eapply Div0.div_le_mono with (c:=n0) in H22. lia.
       }
       simpl. econstructor. 2: eauto.
       cases rsh.
@@ -2131,7 +2130,7 @@ Proof.
 
     cases (mm mod kk).
     - (* kk divides mm *)
-      rewrite sub_0_r in *. rewrite mod_same in * by lia.
+      rewrite sub_0_r in *. rewrite Div0.mod_same in *.
       rewrite add_0_r in *.
       pose proof Heq0 as H17. eapply mod_0_iff_ceil_eq_floor_0 in H17. 2: lia.
       rewrite H17 in *.
@@ -2171,7 +2170,7 @@ Proof.
       rewrite (sub_sub_distr mm mm c) by lia.
       rewrite sub_diag. rewrite add_0_l.
       rewrite rev_involutive. repeat rewrite mul_sub_distr_l.
-      eapply div_exact in Heq0. rewrite <- Heq0.
+      eapply Div0.div_exact in Heq0. rewrite <- Heq0.
       replace (skipn (mm - c) (r0 :: l)) with
         (rev (firstn c (rev (r0::l)))).
       2: { replace mm with (length (r0::l)) by (simpl; lia).
@@ -2186,7 +2185,7 @@ Proof.
       rewrite <- gen_pad_filter_until_0.
       eapply forall_firstn. eapply Forall_rev.
       eapply forall_firstn. eapply Forall_rev.
-      eapply forall_firstn. eauto. 2: lia.
+      eapply forall_firstn. eauto.
       rewrite (min_l _ (mm-c)) by lia.
       cases (mm - (mm - kk * (c / kk) - kk * 1) - c).
       { simpl. rewrite firstn_nil. simpl. rewrite firstn_nil. eauto. }
@@ -2211,7 +2210,7 @@ Proof.
         rewrite sub_diag. rewrite add_0_l.
         rewrite <- (mod_id c kk) at 2.
         rewrite add_sub. rewrite min_l.
-        2: { eapply mod_le. lia. }
+        2: { eapply Div0.mod_le. }
         rewrite sub_diag. econstructor. lia.
         unfold not. intros. eapply mod_0_iff_ceil_eq_floor_0 in H7. lia. lia.
         lia.
@@ -2236,14 +2235,14 @@ Proof.
       rewrite (min_l c mm) by lia.
       rewrite (min_l (mm - kk * (mm / kk - c / kk - 1) - c) (mm-c)) by lia.
       2: eauto.
-      eapply div_exact in Heq0. repeat rewrite mul_sub_distr_l.
+      eapply Div0.div_exact in Heq0. repeat rewrite mul_sub_distr_l.
       rewrite <- Heq0.
       rewrite <- (sub_add_distr _ _ c).
-      rewrite (Nat.add_comm _ c). rewrite (sub_add_distr _ c _). 2: lia.
+      rewrite (Nat.add_comm _ c). rewrite (sub_add_distr _ c _).
       replace (kk * (c / kk)) with (c - c mod kk).
       2: { rewrite (Nat.div_mod_eq c kk) at 1. rewrite add_sub. lia. }
       rewrite (sub_sub_distr mm c).
-      2: { eapply mod_le. lia. }
+      2: { eapply Div0.mod_le. }
       2: lia.
       rewrite Forall_app.
       split. rewrite mul_1_r.
@@ -2310,7 +2309,7 @@ Proof.
       rewrite minus_plus.
       replace (kk - ((kk - c mod kk) mod kk) mod kk) with
         (c mod kk).
-      2: { rewrite mod_mod by lia.
+      2: { rewrite Div0.mod_mod.
            rewrite <- (mod_id c kk) at 2. rewrite add_sub. auto. lia.
            intros Hnot.
            eapply mod_0_iff_ceil_eq_floor_0 in Hnot. lia. lia. }
@@ -2329,7 +2328,7 @@ Proof.
       rewrite rev_involutive.
       rewrite (min_comm _ c).
       rewrite min_assoc. rewrite (min_l _ c).
-      2: { eapply mod_le. lia. }
+      2: { eapply Div0.mod_le. }
       rewrite sub_sub_distr.
       2: { rewrite Heq0. rewrite (Nat.div_mod_eq c kk) at 1.
            rewrite <- add_assoc. rewrite mod_id.
@@ -2339,7 +2338,7 @@ Proof.
            intros Hnot. eapply mod_0_iff_ceil_eq_floor_0 in Hnot. lia. lia. }
       2: lia.
       rewrite sub_diag. rewrite add_0_l. rewrite (min_l (c mod kk)).
-      2: { eapply le_trans. eapply mod_le. lia. lia. }
+      2: { eapply le_trans. eapply Div0.mod_le. lia. }
       rewrite sub_diag. remember rev. simpl. subst l1.
       rewrite firstn_firstn.
       eapply forall_firstn_ge with (n:=r).
@@ -2364,7 +2363,7 @@ Proof.
         rewrite (Nat.div_mod_eq mm kk) in Heq at 1.
         rewrite <- add_assoc in Heq. rewrite mod_id in Heq by lia.
         assert ((kk* (mm/kk) + kk ) mod kk = 0).
-        rewrite <- mul_succ_r. rewrite mul_comm. rewrite mod_mul. lia. lia.
+        rewrite <- mul_succ_r. rewrite mul_comm. rewrite Div0.mod_mul. lia.
         eapply mod_0_iff_ceil_sub_floor_0 in H7. lia. lia. lia. }
 
       replace (mm //n kk) with (Datatypes.S (mm/kk)).
@@ -2408,9 +2407,9 @@ Proof.
       cases ((c + (kk - mm mod kk) mod kk) / kk).
       { simpl. rewrite min_0_l. simpl.
         rewrite firstn_app. rewrite firstn_repeat. rewrite length_skipn.
-        simpl length. rewrite <- Heqmm. rewrite <- mod_eq by lia.
+        simpl length. rewrite <- Heqmm. rewrite <- Div0.mod_eq.
         rewrite (min_l (_ mod _)).
-        2: { eapply mod_le. lia. }
+        2: { eapply Div0.mod_le. }
         rewrite (mod_small (c + (kk - mm mod kk) mod kk)).
         2: { eapply div_small_iff. lia. lia. }
         econstructor.
@@ -2534,8 +2533,8 @@ Proof.
             rewrite div_add_l by lia. rewrite mul_add_distr_l.
             rewrite sub_add_distr.
             rewrite add_sub_swap.
-            2: { rewrite mul_comm. eapply mul_le_mono_l. eapply div_le_mono.
-                 lia. lia. }
+            2: { rewrite mul_comm. eapply mul_le_mono_l. eapply Div0.div_le_mono.
+                 lia. }
             rewrite (mul_comm (c/kk) kk).
             assert (c mod kk < mm mod kk \/ mm mod kk <= c mod kk) as [?|?] by lia.
             rewrite (div_small (_ + _) kk).
@@ -2575,13 +2574,13 @@ Proof.
             rewrite (Nat.div_mod_eq c kk) at 2.
             rewrite sub_add_distr.
             rewrite add_sub_swap.
-            2: { eapply mul_le_mono_l. eapply div_le_mono. lia. lia. }
+            2: { eapply mul_le_mono_l. eapply Div0.div_le_mono. lia. }
             rewrite <- add_sub_assoc by lia.
             rewrite minus_plus.
             rewrite min_l by lia.
-            rewrite add_mod_idemp_r by lia.
-            rewrite add_mod by lia.
-            rewrite add_mod_idemp_r by lia.
+            rewrite Div0.add_mod_idemp_r.
+            rewrite Div0.add_mod.
+            rewrite Div0.add_mod_idemp_r.
             rewrite (mod_small (c mod kk + _)).
             2: { cases (c mod kk). lia.
                  rewrite <- Heq2.
@@ -2609,7 +2608,7 @@ Proof.
             rewrite mul_sub_distr_l.
             rewrite sub_add_distr.
             rewrite add_sub_swap.
-            2: { eapply mul_le_mono_l. eapply div_le_mono. lia. lia. }
+            2: { eapply mul_le_mono_l. eapply Div0.div_le_mono. lia. }
             rewrite sub_add_distr in *.
             rewrite <- mul_sub_distr_l.
             cases (mm / kk - c / kk).
@@ -2617,9 +2616,9 @@ Proof.
               rewrite sub_0_r.
               replace (mm mod kk - c mod kk) with 0 by lia.
               rewrite sub_0_r.
-              rewrite add_mod_idemp_r by lia.
-              rewrite add_mod by lia.
-              rewrite add_mod_idemp_r by lia.
+              rewrite Div0.add_mod_idemp_r.
+              rewrite Div0.add_mod.
+              rewrite Div0.add_mod_idemp_r.
               assert (c < kk \/ kk <= c) as [?|?] by lia.
               + rewrite min_r by lia. rewrite (mod_small c) in * by lia.
                 rewrite (div_small c kk) in * by lia.
@@ -2651,16 +2650,16 @@ Proof.
               rewrite sub_sub_distr.
               2: { pose proof (Nat.mod_upper_bound c kk). lia. }
               rewrite sub_diag. simpl. rewrite min_l.
-              2: { rewrite Heqn5. pose proof (mod_le c kk). lia. }
+              2: { rewrite Heqn5. pose proof (Div0.mod_le c kk). lia. }
               rewrite Heqn5.
               rewrite (Nat.div_mod_eq c kk) at 1.
-              rewrite add_mod_idemp_r by lia.
-              rewrite add_mod by lia.
-              rewrite add_mod_idemp_r by lia.
+              rewrite Div0.add_mod_idemp_r.
+              rewrite Div0.add_mod.
+              rewrite Div0.add_mod_idemp_r.
               rewrite (Nat.add_comm (_ * _)).
               rewrite (mul_comm kk (c/kk)).
-              rewrite mod_add. 2: lia. 2: lia. 2: lia.
-              rewrite mod_mod. 2: lia.
+              rewrite Div0.mod_add. 2: lia. 2: lia.
+              rewrite Div0.mod_mod.
               replace (kk - mm mod kk) with
                 ((kk - c mod kk) mod kk + (kk - mm mod kk - ((kk - c mod kk) mod kk))).
               2: { rewrite add_sub_assoc. lia.
@@ -2671,7 +2670,7 @@ Proof.
               2: { lia. }
               rewrite <-sub_add_distr.
               replace kk with (1*kk) at 1 by lia. rewrite Nat.add_comm.
-              rewrite mod_add by lia.
+              rewrite Div0.mod_add.
               rewrite (mod_small (kk - c mod kk)).
               2: { cases (c mod kk). lia. lia. }
               rewrite mod_small by lia.
@@ -2716,8 +2715,8 @@ Proof.
           rewrite div_add_l by lia. rewrite mul_add_distr_l.
           rewrite sub_add_distr.
           rewrite add_sub_swap.
-          2: { rewrite mul_comm. eapply mul_le_mono_l. eapply div_le_mono.
-               lia. lia. }
+          2: { rewrite mul_comm. eapply mul_le_mono_l. eapply Div0.div_le_mono.
+               lia. }
           rewrite (mul_comm (c/kk) kk).
           assert (c mod kk < mm mod kk \/ mm mod kk <= c mod kk) as [?|?] by lia.
           rewrite (div_small (_ + _) kk).
@@ -2776,7 +2775,7 @@ Proof.
               rewrite sub_add_distr.
               assert (mm / kk = c / kk) as H21.
               { assert (c / kk <= mm/ kk).
-                eapply div_le_mono. lia. lia. lia. }
+                eapply Div0.div_le_mono. lia. lia. }
               rewrite H21. rewrite minus_plus.
               rewrite sub_sub_distr.
               2: { lia. }
@@ -2791,16 +2790,16 @@ Proof.
               2: { rewrite <- (mod_id mm kk) at 4 by lia.
                    rewrite (mod_small (kk - mm mod kk) kk) by lia.
                    lia. }
-              rewrite (add_mod c).
-              rewrite mod_mod. rewrite (mod_small (kk - mm mod kk)) by lia.
-              rewrite Nat.add_comm. lia. lia. lia.
+              rewrite (Div0.add_mod c).
+              rewrite Div0.mod_mod. rewrite (mod_small (kk - mm mod kk)) by lia.
+              rewrite Nat.add_comm. lia.
             + rewrite <- Heq2.
               cases (c/kk).
               eapply div_small_iff in Heq3.
               rewrite (mod_small c kk) in * by lia. lia. lia.
               rewrite <- Heq3. rewrite sub_add_distr.
               rewrite add_sub_swap.
-              2: { eapply mul_le_mono_l. eapply div_le_mono. lia. lia. }
+              2: { eapply mul_le_mono_l. eapply Div0.div_le_mono. lia. }
               rewrite <- mul_sub_distr_l. rewrite <- add_sub_assoc by lia.
               rewrite minus_plus.
               rewrite min_l.
@@ -2814,9 +2813,9 @@ Proof.
                    rewrite (mod_small (kk - mm mod kk) kk) by lia.
                    lia. }
               rewrite <- add_assoc. rewrite (Nat.add_comm (_ * _)).
-              rewrite (mul_comm kk). rewrite mod_add by lia.
-              rewrite (add_mod (c mod kk)) by lia.
-              repeat rewrite mod_mod by lia.
+              rewrite (mul_comm kk). rewrite Div0.mod_add.
+              rewrite (Div0.add_mod (c mod kk)).
+              repeat rewrite Div0.mod_mod.
               rewrite (mod_small (kk - mm mod kk)) by lia.
               rewrite Nat.add_comm. lia.
           - rewrite (Nat.div_mod_eq c kk) in H7 at 1.
@@ -2832,13 +2831,12 @@ Proof.
                  eapply div_small_iff in Heq2.
                  rewrite <- (mod_id mm kk) in Heq2 at 5 by lia. lia. lia. }
             repeat rewrite sub_add_distr in *.
-            rewrite add_mod.
+            rewrite Div0.add_mod.
             rewrite (Nat.div_mod_eq mm kk) at 3.
             rewrite (Nat.div_mod_eq c kk) at 3.
             rewrite sub_add_distr.
             rewrite add_sub_swap.
-            2: { eapply mul_le_mono_l. eapply div_le_mono. lia. lia. }
-            2: { lia. }
+            2: { eapply mul_le_mono_l. eapply Div0.div_le_mono. lia. }
             rewrite mul_sub_distr_l. rewrite mul_1_r.
             rewrite <- mul_sub_distr_l.
             repeat rewrite <- sub_add_distr.
@@ -2849,7 +2847,7 @@ Proof.
               rewrite (Nat.div_mod_eq mm kk) in Hnew.
               assert (mm / kk = c / kk) as H21.
               { assert (c / kk <= mm/ kk).
-                eapply div_le_mono. lia. lia. lia. }
+                eapply Div0.div_le_mono. lia. lia. }
               rewrite H21 in *. lia. }
             rewrite <- Heq2.
             rewrite add_sub_swap.
@@ -2869,14 +2867,13 @@ Proof.
             rewrite sub_sub_distr.
             2: { pose proof (Nat.mod_upper_bound c kk). lia. }
             rewrite sub_diag. simpl.
-            rewrite mod_mod.
+            rewrite Div0.mod_mod.
             rewrite skipn_all2. rewrite firstn_nil. econstructor.
             rewrite length_rev. rewrite length_firstn.
             rewrite length_skipn. simpl length. rewrite <- Heqmm.
             rewrite sub_sub_distr by lia. rewrite sub_diag. simpl.
             rewrite min_l.
-            2: { pose proof (mod_le c kk). lia. }
-            2: lia.
+            2: { pose proof (Div0.mod_le c kk). lia. }
             2: lia.
             rewrite (mod_small (kk - mm mod kk)) by lia.
             replace (kk - mm mod kk) with
@@ -2887,7 +2884,7 @@ Proof.
             rewrite <- (mod_small (kk - c mod kk) kk) at 1 by lia.
             rewrite mod_id by lia.
             rewrite (Nat.add_comm).
-            replace kk with (1*kk) at 7 by lia. rewrite mod_add by lia.
+            replace kk with (1*kk) at 7 by lia. rewrite Div0.mod_add.
             rewrite (mod_small (_ - _) kk) by lia.
             rewrite <- (sub_add_distr).
             rewrite (Nat.add_comm). rewrite sub_add_distr.
@@ -2920,7 +2917,7 @@ Proof.
           rewrite (Nat.div_mod_eq c kk) at 2.
           repeat rewrite sub_add_distr.
           rewrite add_sub_swap.
-          2: { eapply mul_le_mono_l. eapply div_le_mono. lia. lia. }
+          2: { eapply mul_le_mono_l. eapply Div0.div_le_mono. lia. }
           rewrite <- mul_sub_distr_l. rewrite <- add_sub_assoc by lia.
           rewrite minus_plus.
           rewrite (skipn_rev (_ *_)).
@@ -2939,7 +2936,7 @@ Proof.
           { assert (kk <= c \/ c < kk) as H22 by lia. cases H22. lia.
             eapply div_small_iff in H22. lia. lia. }
           rewrite (min_l _ c) by lia.
-          rewrite add_mod by lia. rewrite mod_mod by lia.
+          rewrite Div0.add_mod. rewrite Div0.mod_mod.
           rewrite (mod_small (c mod kk + (kk - mm mod kk) mod kk) kk).
           2: { rewrite <- (mod_id mm kk) at 5 by lia. lia. }
           rewrite (mod_small (kk - mm mod kk)) by lia.
@@ -2958,7 +2955,7 @@ Proof.
             rewrite (Nat.div_mod_eq c kk) at 2.
             rewrite (Nat.div_mod_eq c kk) at 1.
             rewrite sub_add_distr. rewrite add_sub_swap.
-            2: { eapply mul_le_mono_l. eapply div_le_mono. lia. lia. }
+            2: { eapply mul_le_mono_l. eapply Div0.div_le_mono. lia. }
             rewrite <- mul_sub_distr_l. rewrite Heq3. rewrite mul_0_r.
             rewrite add_0_l.
             replace (mm mod kk - c mod kk - kk) with 0.
@@ -2989,7 +2986,7 @@ Proof.
             rewrite (Nat.div_mod_eq c kk) at 3.
             rewrite (Nat.div_mod_eq c kk) at 1.
             rewrite sub_add_distr. rewrite add_sub_swap.
-            2: { eapply mul_le_mono_l. eapply div_le_mono. lia. lia. }
+            2: { eapply mul_le_mono_l. eapply Div0.div_le_mono. lia. }
             rewrite <- mul_sub_distr_l.
             rewrite <- add_sub_assoc.
             rewrite minus_plus.
@@ -3032,7 +3029,7 @@ Proof.
                rewrite (Nat.div_mod_eq c kk) at 1. lia. }
           repeat rewrite sub_add_distr.
           rewrite add_sub_swap.
-          2: { eapply mul_le_mono_l. eapply div_le_mono. lia. lia. }
+          2: { eapply mul_le_mono_l. eapply Div0.div_le_mono. lia. }
           rewrite mul_sub_distr_l. rewrite mul_1_r.
           repeat rewrite <- sub_add_distr.
           rewrite (Nat.add_comm (c mod kk)).
@@ -3055,7 +3052,7 @@ Proof.
             2: { rewrite (Nat.div_mod_eq mm kk).
                  rewrite (Nat.div_mod_eq c kk).
                  rewrite sub_add_distr. rewrite add_sub_swap.
-                 2: { eapply mul_le_mono_l. eapply div_le_mono. lia. lia. }
+                 2: { eapply mul_le_mono_l. eapply Div0.div_le_mono. lia. }
                  rewrite <- mul_sub_distr_l. rewrite Heq2. rewrite mul_0_r.
                  lia. }
             simpl.
@@ -3097,7 +3094,7 @@ Proof.
           2: lia.
           rewrite sub_diag. simpl.
           rewrite (min_l _ c).
-          2: { pose proof (mod_le c kk). lia. }
+          2: { pose proof (Div0.mod_le c kk). lia. }
           rewrite (skipn_rev (kk * (mm / kk - c / kk) - kk)).
           rewrite firstn_rev. rewrite rev_involutive.
           rewrite skipn_skipn. rewrite firstn_skipn_comm.
@@ -3111,8 +3108,8 @@ Proof.
                rewrite (Nat.div_mod_eq c kk) at 1. lia. }
           repeat rewrite sub_add_distr.
           rewrite add_sub_swap.
-          2: { eapply mul_le_mono_l. eapply div_le_mono. lia. lia. }
-          rewrite add_mod by lia. rewrite mod_mod by lia.
+          2: { eapply mul_le_mono_l. eapply Div0.div_le_mono. lia. }
+          rewrite Div0.add_mod. rewrite Div0.mod_mod.
           rewrite <- mul_sub_distr_l.
           eapply forall_skipn.
           rewrite <- sub_add_distr.
@@ -3152,11 +3149,11 @@ Proof.
           rewrite <- (mod_small (kk - c mod kk) kk) at 1 by lia.
           rewrite mod_id by lia.
           rewrite (Nat.add_comm kk).
-          replace kk with (1*kk) at 5 by lia. rewrite mod_add by lia.
+          replace kk with (1*kk) at 5 by lia. rewrite Div0.mod_add.
           rewrite <- (mod_small (kk - c mod kk) kk) at 2 by lia.
           rewrite mod_id by lia.
           rewrite (Nat.add_comm kk).
-          replace kk with (1*kk) at 14 by lia. rewrite mod_add by lia.
+          replace kk with (1*kk) at 14 by lia. rewrite Div0.mod_add.
           rewrite <- (sub_add_distr _ (c mod kk)).
           rewrite (Nat.add_comm (c mod kk)).
           rewrite sub_add_distr.
@@ -3215,7 +3212,7 @@ Proof.
     assert (k > 0 \/ k = 0) as Hcase by lia.
     inversion Hcase as [ Hcase1 | Hcase2 ]; clear Hcase.
     + (* 0 < k *)
-      assert (has_pad v g (Gen i (lo + | 1 |)%z hi body)
+      assert (has_pad v g (Gen i (lo + ZLit 1)%z hi body)
                       (PadCons (k-1)
                                ll
                                pad1 rr pad2 c)).
@@ -3418,7 +3415,7 @@ Proof.
         inversion Hcase as [ Hcase3 | Hcase4 ]; clear Hcase.
         -- (* entire thing is right padding *)
           subst.
-          assert (has_pad v g (Gen i (lo + | 1 |)%z hi body)
+          assert (has_pad v g (Gen i (lo + ZLit 1)%z hi body)
                           (PadCons 0
                                    0
                                    pad1 0 pad2
@@ -3570,7 +3567,7 @@ Proof.
                  eapply IHeval_expr1. eauto. eapply H20.
                  lia. eauto. eauto. eauto. eauto.
              - lia.  }
-           assert (has_pad v g (Gen i (lo + | 1 |)%z hi body)
+           assert (has_pad v g (Gen i (lo + ZLit 1)%z hi body)
                            (PadCons 0 ll pad1 rr pad2 c)).
            { econstructor.
              unfold eval_Zexpr_Z_total. simpl. rewrite Hhiz, Hloz. lia.

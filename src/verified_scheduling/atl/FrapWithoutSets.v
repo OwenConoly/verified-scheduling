@@ -105,7 +105,7 @@ Ltac instantiate_obviouses :=
 Declare Scope N_recursion_scope.
 Notation "recurse 'by' 'cases' | 0 => A | n + 1 => B 'end'" :=
   (N.recursion A (fun n recurse => B))
-  (at level 11, A at level 200, n at level 0, B at level 200,
+  (at level 1, A at level 200, n at level 0, B at level 200,
    format "'[hv' recurse  'by'  'cases' '//' '|'  0  =>  A '//' '|'  n  +  1  =>  B '//' 'end' ']'")
 : N_recursion_scope.
 

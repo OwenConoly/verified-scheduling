@@ -20,6 +20,7 @@ Definition add A B C D (m1 m2 : (list (list (list (list R))))) :=
       GEN [ l < D ]
       (m1 _[i;j;k;l] * m2 _[i;j;k;l])%R.
 
+Create HintDb examples.
 Hint Unfold add : examples.
 Hint Resolve Z.div_lt_upper_bound mul_add_lt : crunch.
 

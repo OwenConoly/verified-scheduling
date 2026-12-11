@@ -283,12 +283,12 @@ Module TacInTerm.
 
   (* `binder_to_string` is useful when converting an identifier to a string but
      also using it as an actual binder. *)
-  Notation binder_to_string body a :=
+  Abbreviation binder_to_string body a :=
     (match (body: __Ltac2_MarkedIdent _) return string with
      | a => ltac:(serialize_ident_in_context)
      end) (only parsing).
 
-  Notation ident_to_string a :=
+  Abbreviation ident_to_string a :=
     (binder_to_string true a) (only parsing).
 End TacInTerm.
 
@@ -327,12 +327,12 @@ Module TC.
   Class __IdentToString := __identToString: string.
   Hint Extern 1 __IdentToString => ltac1:(serialize_ident_in_context) : typeclass_instances.
 
-  Notation ident_to_string a :=
+  Abbreviation ident_to_string a :=
     (match __ltac2_marker return __IdentToString with a => _ end).
 End TC.
 
-Notation ident_to_string a :=
+Abbreviation ident_to_string a :=
   (TacInTerm.ident_to_string a) (only parsing).
 
-Notation binder_to_string body a :=
+Abbreviation binder_to_string body a :=
   (TacInTerm.binder_to_string body a) (only parsing).

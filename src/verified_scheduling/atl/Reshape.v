@@ -17,7 +17,6 @@ Import Zorder.
 From ATL Require Import ATL Tactics Common CommonTactics Div GenPushout
      LetLifting.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 
 Generalizable All Variables.
 
@@ -538,7 +537,7 @@ Theorem transpose_get_get {X} `{TensorElem X} :
     (i < Z.of_nat m)%Z ->
     (0 <= j)%Z ->
     (j < Z.of_nat n)%Z ->
-    transpose v _[i;j] = v _[j;i].
+    (transpose v) _[i;j] = v _[j;i].
 Proof.
   intros. unfold transpose.
   rw^ @consistent_length.
@@ -754,7 +753,7 @@ Theorem flatten_gen {X} `{TensorElem X} : forall n m s (f : Z -> list X),
     0 < n ->
     flatten (GEN [ i < Z.of_nat n ] f i) =
     GEN [ i < Z.of_nat (n * m) ]
-        f (i / Z.of_nat m)%Z _[ i mod Z.of_nat m].
+        (f (i / Z.of_nat m)%Z) _[ i mod Z.of_nat m].
 Proof.
   intros. unfold flatten.
   rw^ @consistent_length.
@@ -797,7 +796,7 @@ Theorem flatten_sum {X} `{TensorElem X} :
     flatten (SUM [ i < Z.of_nat n ] f i) =
     SUM [ y < Z.of_nat n ]
         GEN [ x < Z.of_nat (m * o) ]
-        f y _[ x / Z.of_nat o; x mod Z.of_nat o].
+        (f y) _[ x / Z.of_nat o; x mod Z.of_nat o].
 Proof.
   intros.
   unfold flatten.
@@ -972,7 +971,7 @@ Theorem flatten_trunc_gen {X} `{TensorElem X} :
     k <= n * m ->
     flatten_trunc k (GEN [ i < Z.of_nat n ] f i) =
     GEN [ i < Z.of_nat k ]
-        f (i / Z.of_nat m)%Z _[ i mod Z.of_nat m].
+        (f (i / Z.of_nat m)%Z) _[ i mod Z.of_nat m].
 Proof.
   intros. erewrite flatten_trunc_to_trunc; consistent_shape; eauto.
   erewrite flatten_gen; try intros; consistent_shape; eauto.
@@ -990,7 +989,7 @@ Theorem flatten_trunc_sum {X} `{TensorElem X} :
     flatten_trunc k (SUM [ i < Z.of_nat n ] f i) =
     SUM [ y < Z.of_nat n ]
         GEN [ x < Z.of_nat k ]
-        f y _[ x / Z.of_nat o; x mod Z.of_nat o].
+        (f y) _[ x / Z.of_nat o; x mod Z.of_nat o].
 Proof.
   intros. erewrite flatten_trunc_to_trunc; consistent_shape; eauto with crunch.
   erewrite flatten_sum; try intros; consistent_shape; eauto.
@@ -1027,7 +1026,7 @@ Theorem flatten_trunc_gen_let {X Y} `{TensorElem X} `{TensorElem Y} :
          let_binding (e1 i) (e2 i)) =
     GEN [ i < Z.of_nat k ]
         (tlet x := e1 (i / Z.of_nat m)%Z in
-             e2 (i / Z.of_nat m)%Z x _[ i mod Z.of_nat m]).
+             (e2 (i / Z.of_nat m)%Z x) _[ i mod Z.of_nat m]).
 Proof.
   intros.
   erewrite flatten_trunc_gen;
@@ -1046,7 +1045,7 @@ Theorem flatten_trunc_gen_transpose {X} `{TensorElem X} :
      (GEN [ i < Z.of_nat (n //n k) ]
           transpose (f i)) =
     GEN [ i < Z.of_nat n ]
-        transpose (f (i / Z.of_nat k)%Z) _[ i mod Z.of_nat k].
+        (transpose (f (i / Z.of_nat k)%Z)) _[ i mod Z.of_nat k].
 Proof.
   intros.
   erewrite flatten_trunc_gen; try intros; consistent_shape; eauto with crunch.

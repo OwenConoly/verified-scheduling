@@ -11,7 +11,6 @@ From Stdlib Require Import Lists.List.
 From Stdlib Require Import micromega.Lia.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import ATL Map Sets FrapWithoutSets Div Tactics.
@@ -601,11 +600,11 @@ Proof.
   - unfold shape_to_vars in *.
     unfold shape_to_index in *.
     simpl in *|-.
-    cases (reindexer [((! "?" !)%z, (| 0 |)%z)]).
+    cases (reindexer [(ZVar "?", ZLit 0)]).
     + erewrite result_has_shape_result_shape_Z in *.
       2: { eapply result_has_shape_transpose_result. eauto. }
       2: { eauto. }
-      specialize (H4 [((! "?" !)%z, (| 0 |)%z)]).
+      specialize (H4 [(ZVar "?", ZLit 0)]).
       simpl in *. rewrite Heq in H4.
       simpl in H4. repeat rewrite cup_empty_r in H4.
       symmetry in H4.
@@ -614,14 +613,14 @@ Proof.
     + invs.
       simpl combine.
       cases (reindexer
-               [((! "??" !)%z, (| 0 |)%z);
-                ((! "?" !)%z, (| Z.pos (Pos.of_succ_nat n) |)%z)]).
+               [(ZVar "??", ZLit 0);
+                (ZVar "?", ZLit (Z.pos (Pos.of_succ_nat n)))]).
       * erewrite result_has_shape_result_shape_Z in *.
         2: { eapply result_has_shape_transpose_result. eauto. }
         2: { eauto. }
         simpl in *. 
-        specialize (H4 [((! "??" !)%z, (| 0 |)%z);
-                        ((! "?" !)%z, (| Z.pos (Pos.of_succ_nat n) |)%z)]).
+        specialize (H4 [(ZVar "??", ZLit 0);
+                        (ZVar "?", ZLit (Z.pos (Pos.of_succ_nat n)))]).
         simpl in *.
         rewrite Heq0 in *.
         repeat rewrite cup_empty_r in H4.
@@ -647,10 +646,10 @@ Proof.
     erewrite result_has_shape_result_shape_Z in *.
     2: { eapply result_has_shape_transpose_result. eauto. }
     cases (reindexer
-          [((! "?" !)%z, (| Z.pos (Pos.of_succ_nat m) |)%z);
-           ((! "??" !)%z, (| 0 |)%z)]).
-    + specialize (H4 [((! "?" !)%z, (| Z.pos (Pos.of_succ_nat m) |)%z);
-                      ((! "??" !)%z, (| 0 |)%z)]).
+          [(ZVar "?", ZLit (Z.pos (Pos.of_succ_nat m)));
+           (ZVar "??", ZLit 0)]).
+    + specialize (H4 [(ZVar "?", ZLit (Z.pos (Pos.of_succ_nat m)));
+                      (ZVar "??", ZLit 0)]).
       simpl in *. rewrite Heq in H4.
       simpl in H4. repeat rewrite cup_empty_r in H4.
       symmetry in H4.
@@ -659,8 +658,8 @@ Proof.
       eapply constant_not_empty in H6. propositional. propositional.
       invert H4.
     + invs. 
-      cases (reindexer [((! "?" !)%z, (| 0 |)%z)]).
-      * specialize (H4 [((! "?" !)%z, (| 0 |)%z)]).
+      cases (reindexer [(ZVar "?", ZLit 0)]).
+      * specialize (H4 [(ZVar "?", ZLit 0)]).
         simpl in *. rewrite Heq0 in H4.
         simpl in H4. repeat rewrite cup_empty_r in H4.
         symmetry in H4.
@@ -696,14 +695,14 @@ Proof.
       repeat rewrite shape_to_index_cons in Heq.
       invert Heq.
       cases (reindexer
-      (((! "??" !)%z, (| Z.pos (Pos.of_succ_nat m) |)%z)
-       :: ((! "?" !)%z, (| Z.pos (Pos.of_succ_nat n) |)%z)
+      ((ZVar "??", ZLit (Z.pos (Pos.of_succ_nat m)))
+       :: (ZVar "?", ZLit (Z.pos (Pos.of_succ_nat n)))
           :: shape_to_index (map Z.of_nat (filter_until xs 0))
                (map (fun k : nat => String.concat "" (repeat "?" (k + 1)))
                   (nat_range_rec
                      (Datatypes.length (map Z.of_nat (filter_until xs 0))) 2)))).
-      * specialize (H4 (((! "??" !)%z, (| Z.pos (Pos.of_succ_nat m) |)%z)
-           :: ((! "?" !)%z, (| Z.pos (Pos.of_succ_nat n) |)%z)
+      * specialize (H4 ((ZVar "??", ZLit (Z.pos (Pos.of_succ_nat m)))
+           :: (ZVar "?", ZLit (Z.pos (Pos.of_succ_nat n)))
               :: shape_to_index (map Z.of_nat (filter_until xs 0))
                    (map (fun k : nat => String.concat "" (repeat "?" (k + 1)))
                       (nat_range_rec
@@ -1006,8 +1005,8 @@ Proof.
       simpl in Heq.
       cases n.
       * simpl in Heq. invert Heq.
-        cases (reindexer [((! "?" !)%z, (| 0 |)%z)]).
-        -- specialize (H5 [((! "?" !)%z, (| 0 |)%z)]).
+        cases (reindexer [(ZVar "?", ZLit 0)]).
+        -- specialize (H5 [(ZVar "?", ZLit 0)]).
            rewrite Heq in H5. simpl in H5.
            repeat rewrite cup_empty_r in H5.
            symmetry in H5.
@@ -1021,9 +1020,9 @@ Proof.
         cases m.
         -- simpl in *. invert Heq.
            cases (reindexer
-                    [((! "?" ! * | 0 | + ! "??" !)%z, (| Z.pos (Pos.of_succ_nat n) | * | 0 |)%z)]).
-           ++ specialize (H5 [((! "?" ! * | 0 | + ! "??" !)%z,
-                                (| Z.pos (Pos.of_succ_nat n) | * | 0 |)%z)]).
+                    [((ZVar "?" * ZLit 0 + ZVar "??")%z, (ZLit (Z.pos (Pos.of_succ_nat n)) * ZLit 0)%z)]).
+           ++ specialize (H5 [((ZVar "?" * ZLit 0 + ZVar "??")%z,
+                                (ZLit (Z.pos (Pos.of_succ_nat n)) * ZLit 0)%z)]).
               rewrite Heq in H5.
               simpl in H5.
               repeat rewrite cup_empty_r in H5.
@@ -1037,16 +1036,16 @@ Proof.
         -- simpl in *.
            invert Heq.
            cases (reindexer
-      (((! "?" ! * | Z.pos (Pos.of_succ_nat m) | + ! "??" !)%z,
-       (| Z.pos (Pos.of_succ_nat n) | * | Z.pos (Pos.of_succ_nat m) |)%z)
+      (((ZVar "?" * ZLit (Z.pos (Pos.of_succ_nat m)) + ZVar "??")%z,
+       (ZLit (Z.pos (Pos.of_succ_nat n)) * ZLit (Z.pos (Pos.of_succ_nat m)))%z)
        :: combine
             (map ZVar
                (map (fun k : nat => String.concat "" (repeat "?" (k + 1)))
                   (nat_range_rec
                      (Datatypes.length (map Z.of_nat (filter_until xs 0))) 2)))
             (map ZLit (map Z.of_nat (filter_until xs 0))))).
-           ++ specialize (H5 (((! "?" ! * | Z.pos (Pos.of_succ_nat m) | + ! "??" !)%z,
-           (| Z.pos (Pos.of_succ_nat n) | * | Z.pos (Pos.of_succ_nat m) |)%z)
+           ++ specialize (H5 (((ZVar "?" * ZLit (Z.pos (Pos.of_succ_nat m)) + ZVar "??")%z,
+           (ZLit (Z.pos (Pos.of_succ_nat n)) * ZLit (Z.pos (Pos.of_succ_nat m)))%z)
            :: combine
                 (map ZVar
                    (map (fun k : nat => String.concat "" (repeat "?" (k + 1)))
@@ -1099,7 +1098,7 @@ Lemma well_formed_allocation_eval_step :
      ->
     well_formed_allocation
       (fun l1 : list (Zexpr * Zexpr) =>
-         reindexer (((! i ! - lo)%z,
+         reindexer (((ZVar i - lo)%z,
                       (hi - lo)%z) :: l1))
       r st h p (v $+ (i, loz)).
 Proof.
@@ -1112,7 +1111,7 @@ Proof.
     simpl. inversion 1.   
   - clear Heq.
     cases (reindexer
-      (((! i ! - lo)%z, (hi - lo)%z)
+      (((ZVar i - lo)%z, (hi - lo)%z)
          :: shape_to_index (result_shape_Z r)
          (shape_to_vars (result_shape_Z r)))).
     + eapply reindexer_not_empty_vars_in_index in Heq. propositional. auto.
@@ -1249,7 +1248,7 @@ Lemma well_formed_allocation_shift_top_dim_reindexer :
                         (tensor_to_array_delta
                            (partial_interpret_reindexer
                               (fun l1 : list (Zexpr * Zexpr) =>
-                                 reindexer (((! i ! - lo)%z,
+                                 reindexer (((ZVar i - lo)%z,
                                               (hi - lo)%z) :: l1)) 
                               (result_shape_Z r)
                               (v $+ (i, loz))) r))) p v.
@@ -1263,7 +1262,7 @@ Proof.
     unfold well_formed_allocation.
     unfold shape_to_index, shape_to_vars, shift_top_dim_reindexer.
     simpl.
-    cases (reindexer [((! "?" ! + | 1 |)%z, (| 0 | + | 1 |)%z)]).
+    cases (reindexer [((ZVar "?" + ZLit 1)%z, (ZLit 0 + ZLit 1)%z)]).
     eapply reindexer_not_empty_vars_in_index in Heq. propositional.
     auto. simpl. unfold app_no_dups. simpl. repeat rewrite cup_empty_r.
     unfold not. intros. cups_empty.

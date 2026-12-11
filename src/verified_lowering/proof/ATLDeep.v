@@ -9,7 +9,6 @@ From Stdlib Require Import Lists.List.
 From Stdlib Require Import micromega.Lia.
 From Stdlib Require Import Logic.FunctionalExtensionality.
 
-Set Warnings "-deprecate-hint-without-locality,-deprecated".
 Import ListNotations.
 
 From ATL Require Import ATL Map Sets FrapWithoutSets Div Tactics.
@@ -139,7 +138,7 @@ Fixpoint sizeof (e : ATLexpr) : list Zexpr :=
 
 Definition flat_sizeof e :=
   match sizeof e with
-  | [] => | 0 |%z
+  | [] => ZLit 0
   | x::xs => fold_left ZTimes xs x
   end.
 
@@ -151,7 +150,7 @@ Fixpoint lower
   | Gen i lo hi body =>
       For i lo hi
         (lower body (fun l =>
-                       f (((! i ! - lo)%z,
+                       f (((ZVar i - lo)%z,
                             (hi - lo)%z)::l)) p asn sh)
   | Sum i lo hi body =>
       For i lo hi
@@ -176,11 +175,11 @@ Fixpoint lower
   | Concat x y =>
       let xlen := match sizeof x with
                   | n::_ => n
-                  | _ => | 0 |%z
+                  | _ => ZLit 0
                   end in
       let ylen := match sizeof y with
                   | n::_ => n
-                  | _ => | 0 |%z
+                  | _ => ZLit 0
                   end in
       Seq (lower x (fun l =>
                       f (match l with
@@ -281,7 +280,7 @@ Inductive size_of v : ATLexpr -> list nat -> Prop :=
     size_of _ (Padl k e) (Z.to_nat kz + m :: sh)
 | SizeOfScalar : forall s,
     size_of _ (Scalar s) [].
-Local Hint Constructors eval_Zexpr eval_Bexpr eval_Sexpr size_of.
+Local Hint Constructors eval_Zexpr eval_Bexpr eval_Sexpr size_of : core.
 
 Fixpoint nonneg_bounds v e :=
   match e with
@@ -374,7 +373,7 @@ Inductive eval_stmt (v : valuation) :
     eval_stmt v st h s1 st' h' ->
     eval_stmt v st' h' s2 st'' h'' ->
     eval_stmt v st h (Seq s1 s2) st'' h''.
-Local Hint Constructors eval_stmt.
+Local Hint Constructors eval_stmt : core.
 
 Inductive eval_expr :
   valuation -> expr_context -> ATLexpr -> result -> Prop :=
@@ -627,7 +626,7 @@ Proof.
 Qed.
 
 Local Hint Resolve
-      eval_Zexprlist_includes_valuation includes_add_new None_dom_lookup.
+      eval_Zexprlist_includes_valuation includes_add_new None_dom_lookup : core.
 
 Hint Resolve no_dup_var_generation no_dup_mesh_grid
      forall_map_not_in_index forall_map_not_in_dom
@@ -649,7 +648,7 @@ Proof.
   - rewrite H,H0 in *. invert H2. invert H3. lia.
   - rewrite H,H0 in *. invert H6. invert H7.
     specialize IHeval_expr2 with
-      (i:=i) (hi:=hi) (body:=body) (l:=l0) (lo:=(lo + | 1 |)%z).
+      (i:=i) (hi:=hi) (body:=body) (l:=l0) (lo:=(lo + ZLit 1)%z).
     erewrite IHeval_expr2.
     2: { reflexivity. }
     2: { auto. }
