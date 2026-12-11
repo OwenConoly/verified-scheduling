@@ -15,7 +15,6 @@ The repo structure is as follows:
 atl
 └── src
     ├── examples
-    ├── scripts
     ├── verified_lowering
     │   ├── count_reshape
     │   ├── inferpad

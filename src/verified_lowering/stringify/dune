@@ -24,8 +24,8 @@
    (chdir
     lib
     (progn
-     (run sh %{dep:../../scripts/cleanoutput.sh} gen.out)
-     (run sh %{dep:../../scripts/compile_lib.sh}))))))
+     (run sh %{dep:cleanoutput.sh} gen.out)
+     (run sh %{dep:compile_lib.sh}))))))
 
 (rule
  (targets
@@ -44,8 +44,8 @@
    (chdir
     test
     (progn
-     (run sh %{dep:../../scripts/cleanoutput.sh} gen.out)
-     (run sh %{dep:../../scripts/compile_tests.sh} ../lib))))))
+     (run sh %{dep:cleanoutput.sh} gen.out)
+     (run sh %{dep:compile_tests.sh} ../lib))))))
 
 (rule
  (alias runtest)
@@ -53,4 +53,4 @@
  (action
   (chdir
    test
-   (run bash %{dep:../../scripts/run_tests.sh}))))
+   (run bash %{dep:run_tests.sh}))))
