@@ -7,7 +7,7 @@ From Stdlib Require Import Reals.Reals. Import Rdefinitions. Import RIneq.
 From Stdlib Require Import ZArith.Int. Import Znat.
 From Stdlib Require Import Setoids.Setoid.
 From Stdlib Require Import Logic.FunctionalExtensionality.
-Require Coq.derive.Derive.
+From Stdlib Require derive.Derive.
 Import ListNotations.
 
 From ATL Require Import ATL Common Tactics GenPushout CommonTactics.
@@ -66,10 +66,10 @@ Qed.
 Hint Unfold conv1 : examples.
 Section conv.
   Variables (c : list R) (n m : Z).
-  Derive conv4 SuchThat
+  Derive conv4 in
   ((0 < m)%Z ->
   (0 <= n)%Z ->
-  conv1 c n m = conv4) As conv_resched.
+  conv1 c n m = conv4) as conv_resched.
   Proof.
     reschedule.
     

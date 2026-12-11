@@ -7,7 +7,7 @@ From Stdlib Require Import Reals.Reals. Import Rdefinitions. Import RIneq.
 From Stdlib Require Import ZArith.Int. Import Znat.
 From Stdlib Require Import Setoids.Setoid.
 From Stdlib Require Import Logic.FunctionalExtensionality.
-Require Coq.derive.Derive.
+From Stdlib Require derive.Derive.
 Import ListNotations.
 
 From ATL Require Import ATL Common Tactics GenPushout CommonTactics.
@@ -24,7 +24,7 @@ Hint Unfold scatter_full : examples.
 
 Section Full.
   Variables (W C B K : Z) (x w : list (list (list R))) (R : Z) (a b :nat).
-  Derive gather_full SuchThat
+  Derive gather_full in
          (consistent w (a,(b,(Z.to_nat R, tt))) ->
           (0 < C)%Z ->
           (0 < W)%Z ->
@@ -32,7 +32,7 @@ Section Full.
           (0 < K)%Z ->
           (0 < R)%Z ->
           (0 < B)%Z ->
-          scatter_full B K W C x w = gather_full) As gather_correct.
+          scatter_full B K W C x w = gather_full) as gather_correct.
   Proof.
     reschedule.
     
@@ -108,12 +108,12 @@ Hint Unfold scatter : examples.
 
 Section Mini.
   Variables (W C : Z) (x w : list R).
-  Derive gather SuchThat
+  Derive gather in
          ((0 < W)%Z ->
           (0 < C)%Z ->
           (Z.of_nat (length x) < W)%Z ->
           (Z.of_nat (length w) < C)%Z ->
-          scatter W x w = gather) As gather_min_correct.
+          scatter W x w = gather) as gather_min_correct.
   Proof.
     reschedule.
 

@@ -3,7 +3,7 @@ From Stdlib Require Import Bool.Bool.
 From Stdlib Require Import micromega.Lia.
 From Stdlib Require Import Lists.List.
 From Stdlib Require Import Reals.Reals.
-Require Coq.derive.Derive.
+From Stdlib Require derive.Derive.
 
 Import ListNotations.
 Import Znat.
@@ -19,11 +19,11 @@ Hint Unfold pipeline : examples.
 
 Section Pipeline.
   Variables (f : list R) (n : Z) (m k : Z).
-  Derive pipeline_sched SuchThat
+  Derive pipeline_sched in
          (consistent f (Z.to_nat m,tt) ->
           (1 < n)%Z ->
           (0 < k)%Z ->
-          pipeline n f = pipeline_sched) As pipeline_correct.
+          pipeline n f = pipeline_sched) as pipeline_correct.
   Proof.
     reschedule.
 
@@ -73,11 +73,11 @@ Hint Unfold blurtwostage : examples.
 Section two_to_part.
   Variables (X : Set) (H : TensorElem X) (N M : Z)
             (v : list (list X)) (s : @shape X _).
-  Derive blurtwostage_partition SuchThat
+  Derive blurtwostage_partition in
          (2 < M ->
           0 < N ->
       consistent v (Z.to_nat N,(Z.to_nat M,s)) ->
-      blurtwostage N M v = blurtwostage_partition)%Z As twostagepart.
+      blurtwostage N M v = blurtwostage_partition)%Z as twostagepart.
   Proof.
     reschedule.
 
@@ -292,7 +292,7 @@ Qed.
 Section total_tiled.
   Variables (X : Set) (H : TensorElem X)
             (n_k m_k : Z) (n m : Z) (v : list (list X)) (s : @shape X _).
-  Derive blur_tiles_guarded SuchThat
+  Derive blur_tiles_guarded in
       (2 < n ->
       2 < m ->
       1 < n_k ->
@@ -302,7 +302,7 @@ Section total_tiled.
       (0 < (m - 1 - 1) mod m_k)%Z ->
       (0 < (n - 1 - 1) mod n_k)%Z ->
       consistent v (Z.to_nat n,(Z.to_nat m,s)) ->
-      blurimmediate_partition n m v = blur_tiles_guarded)%Z As total_tiled.
+      blurimmediate_partition n m v = blur_tiles_guarded)%Z as total_tiled.
   Proof.
     reschedule.
 
@@ -857,9 +857,9 @@ Hint Unfold blur_tiles_guarded : examples.
 Section fuse_twostage.
   Variables (X : Set) (H : TensorElem X)
             (n m k : Z) (v : list (list X)) (s : @shape X _).
-  Derive blurimmediate SuchThat
+  Derive blurimmediate in
          (0 < k -> 0 < m -> 0 < n -> consistent v (Z.to_nat n,(Z.to_nat m,s)) ->
-          blurtwostage n m v = blurimmediate)%Z As twostage_immediate.
+          blurtwostage n m v = blurimmediate)%Z as twostage_immediate.
   Proof.
     reschedule.
 

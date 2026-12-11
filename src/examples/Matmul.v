@@ -7,7 +7,7 @@ From Stdlib Require Import Reals.Reals. Import Rdefinitions. Import RIneq.
 From Stdlib Require Import ZArith.Int. Import Znat.
 From Stdlib Require Import Setoids.Setoid.
 From Stdlib Require Import Logic.FunctionalExtensionality.
-Require Coq.derive.Derive.
+From Stdlib Require derive.Derive.
 Import ListNotations.
 
 From ATL Require Import ATL Common CommonTactics Tactics GenPushout LetLifting
@@ -23,7 +23,7 @@ Hint Unfold matmul : examples.
 
 Section Tile.
   Variables (A B C : Z) (m1 m2 : (list (list R))) (k : Z).
-  Derive matmul_tiled SuchThat
+  Derive matmul_tiled in
          (0 < k ->
           0 < A ->
           0 < B ->
@@ -31,7 +31,7 @@ Section Tile.
           consistent m1 (Z.to_nat A,(Z.to_nat B,tt)) ->
           consistent m2 (Z.to_nat B,(Z.to_nat C,tt)) ->
           matmul A B C m1 m2 =
-            matmul_tiled)%Z As matmultiled.
+            matmul_tiled)%Z as matmultiled.
   Proof.
     reschedule.
 
@@ -79,7 +79,7 @@ Hint Resolve floor_lt_ceil Z.div_pos : crunch.
 
 Section Tile.
   Variables (A B C : Z) (m1 m2 : (list (list R))) (k : Z).
-  Derive matmul_tiled_split SuchThat
+  Derive matmul_tiled_split in
          (0 < k ->
           0 < A ->
           0 < B ->
@@ -87,7 +87,7 @@ Section Tile.
           consistent m1 (Z.to_nat A,(Z.to_nat B,tt)) ->
           consistent m2 (Z.to_nat B,(Z.to_nat C,tt)) ->
           matmul A B C m1 m2 =
-            matmul_tiled_split)%Z As matmultiledsplit.
+            matmul_tiled_split)%Z as matmultiledsplit.
   Proof.
     reschedule.
 

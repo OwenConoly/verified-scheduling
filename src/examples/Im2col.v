@@ -7,7 +7,7 @@ From Stdlib Require Import Reals.Reals. Import Rdefinitions. Import RIneq.
 From Stdlib Require Import ZArith.Int. Import Znat.
 From Stdlib Require Import Setoids.Setoid.
 From Stdlib Require Import Logic.FunctionalExtensionality.
-Require Coq.derive.Derive.
+From Stdlib Require derive.Derive.
 Import ListNotations.
 
 From ATL Require Import ATL Common CommonTactics Tactics GenPushout LetLifting.
@@ -30,9 +30,9 @@ Hint Unfold im2col im2colmini : examples.
 
 Section Mini.
   Variables (K W RR : Z) (w : (list (list R))) (x : list R).
-  Derive im2colminilifted SuchThat
+  Derive im2colminilifted in
      ((0 < RR)%Z ->
-     im2colmini K W RR w x = im2colminilifted) As miniim2col.         
+     im2colmini K W RR w x = im2colminilifted) as miniim2col.         
   Proof.
     reschedule.
 
@@ -40,7 +40,7 @@ Section Mini.
 
     rw^ @lbind_helper for (fun e => _ * e)%R.
 
-    time rw ll_sum.
+    rw ll_sum.
 
     rw @ll_gen.
 
@@ -52,9 +52,9 @@ End Mini.
 
 Section Im2col.
   Variables (B K W C RR : Z) (w x : (list (list (list R)))).
-  Derive im2col_lifted SuchThat
+  Derive im2col_lifted in
          (im2col B K W C RR w x =
-          im2col_lifted) As im2col_sched.
+          im2col_lifted) as im2col_sched.
   Proof.
     reschedule.
 
