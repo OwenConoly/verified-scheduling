@@ -1,9 +1,6 @@
-.PHONY: atl codegen tests all clean
+.PHONY: atl codegen all clean
 
-all: atl codegen tests
-
-tests: atl codegen
-	$(MAKE) -C c
+all: atl codegen
 
 codegen: atl
 	$(MAKE) -C codegen
@@ -14,4 +11,3 @@ atl:
 clean::
 	$(MAKE) -C atl clean
 	$(MAKE) -C codegen clean
-	$(MAKE) -C c clean

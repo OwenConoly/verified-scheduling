@@ -23,9 +23,6 @@ atl
     │       └── test
     └── verified_scheduling
         ├── atl
-        ├── c
-        │   ├── lib
-        │   └── test
         └── codegen
 ```
 
@@ -34,11 +31,10 @@ atl
 The modules defining the ATL language, its rewrite framework, and select example programs are in `atl/src/verified_scheduling`.
 The `atl/src/verified_scheduling/codegen` directory contains the original Ltac
 lowering process that takes shallowly
-embedded ATL programs and emits C code in the `atl/src/verified_scheduling/c`
-directory for performance and correctness testing.
+embedded ATL programs and emits C code.
 
 ## Sanity-testing
-To generate and run equivalence checks between outputs of lowering ATL code using the verified scheduling framework, you can run `make testsXb` in `atl/src/verified_scheduling/`.
+To generate and run equivalence checks between outputs of lowering ATL code using the verified scheduling framework, you can run `make lowtest` in `atl/src`.
 This should display a list of the pairwise tests that were run along with a `passed` symbol meaning that all assertions of equivalence in the test passed.
 
 ## Evaluation
@@ -63,7 +59,7 @@ This output should show that the only axioms assumed are functional extensionali
 
 ### Performance benchmarking
 Once the example modules have been built above, you can generate and build the C library containing the example programs.
-The C programs are each defined as a function in their own file dumped in `atl/src/verified_scheduling/c/lib`.
+The C programs are each defined as a function in their own file dumped in `atl/src/verified_lowering/stringify/lib`.
 When tested, these files were linked into one static library `libscheds.a` that was linked in the benchmarking driver in the Halide directory.
 
 | ATL Program | C File (in `atl/src/clib`) | Halide file (in `Halide/apps/atl_benchmark`) |
