@@ -2,5 +2,4 @@
  (name ATL)
  (package verified-scheduling)
  (theories Stdlib)
- (flags :standard -w -all)
  (generate_project_file))

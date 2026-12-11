@@ -2,5 +2,4 @@
  (name Inferpad)
  (package verified-scheduling)
  (theories Stdlib ATL Codegen Examples Lower)
- (flags :standard -w -all)
  (generate_project_file))

@@ -3,7 +3,6 @@
  (package verified-scheduling)
  (theories Stdlib Ltac2 ATL Codegen Lower)
  (modules Stringify)
- (flags :standard -w -all)
  (generate_project_file))
 
 (rule
@@ -21,7 +20,7 @@
  (action
   (progn
    (system
-    "mkdir -p lib && rocq repl -batch -w -all -Q ../proof Lower -Q ../inferpad Inferpad -Q ../../verified_scheduling/atl ATL -Q ../../verified_scheduling/codegen Codegen -Q ../../examples Examples -Q . Stringify -l GenLib.v > lib/gen.out")
+    "mkdir -p lib && rocq repl -batch -Q ../proof Lower -Q ../inferpad Inferpad -Q ../../verified_scheduling/atl ATL -Q ../../verified_scheduling/codegen Codegen -Q ../../examples Examples -Q . Stringify -l GenLib.v > lib/gen.out")
    (chdir
     lib
     (progn
@@ -41,7 +40,7 @@
  (action
   (progn
    (system
-    "mkdir -p test && rocq repl -batch -w -all -Q ../../verified_scheduling/atl ATL -Q ../../verified_scheduling/codegen Codegen -Q ../../examples Examples -l GenTest.v > test/gen.out")
+    "mkdir -p test && rocq repl -batch -Q ../../verified_scheduling/atl ATL -Q ../../verified_scheduling/codegen Codegen -Q ../../examples Examples -l GenTest.v > test/gen.out")
    (chdir
     test
     (progn

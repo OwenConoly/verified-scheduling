@@ -10,7 +10,7 @@
   (progn
    (with-stdout-to
     out.csv
-    (run rocq repl -batch -w -all -Q ../proof Lower -Q ../inferpad Inferpad -Q ../../verified_scheduling/atl ATL -Q ../../verified_scheduling/codegen Codegen -Q ../../examples Examples -l %{dep:Count.v}))
+    (run rocq repl -batch -Q ../proof Lower -Q ../inferpad Inferpad -Q ../../verified_scheduling/atl ATL -Q ../../verified_scheduling/codegen Codegen -Q ../../examples Examples -l %{dep:Count.v}))
    (run sh %{dep:cleanoutput.sh} out.csv))))
 
 (rule

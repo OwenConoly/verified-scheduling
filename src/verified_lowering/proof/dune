@@ -3,7 +3,6 @@
  (package verified-scheduling)
  (theories Stdlib ATL)
  (modules :standard \ Overflow AssignNoOverwrite Assumptions)
- (flags :standard -w -all)
  (generate_project_file))
 
 (rule
@@ -12,4 +11,4 @@
   (glob_files *.vo)
   (glob_files ../../verified_scheduling/atl/*.vo))
  (action
-  (run rocq repl -batch -w -all -Q ../../verified_scheduling/atl ATL -Q . Lower -l %{dep:Assumptions.v})))
+  (run rocq repl -batch -Q ../../verified_scheduling/atl ATL -Q . Lower -l %{dep:Assumptions.v})))

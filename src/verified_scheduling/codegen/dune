@@ -2,5 +2,4 @@
  (name Codegen)
  (package verified-scheduling)
  (theories Stdlib Ltac2 ATL Examples)
- (flags :standard -w -all)
  (generate_project_file))
