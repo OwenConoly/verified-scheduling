@@ -4,30 +4,17 @@
 # benchmark executables end up in lib/ and test/ next to this script.
 set -e
 cd "$(dirname "$0")"
-here=$PWD
-build=$here/../../../_build/default/src
 
 (cd ../../.. && dune build)
 
+# dune build saves what GenLib.v and GenTest.v print in GenLib.output and
+# GenTest.output, because GenLib.expected and GenTest.expected exist.
+build=../../../_build/default/src/verified_lowering/stringify
+
 rm -rf lib test
 mkdir lib test
-
-# GenLib.v and GenTest.v are passed by absolute path because Rocq looks for a
-# relative one in the load path first, where it could find a stale copy in
-# _build.
-rocq repl -batch \
-  -Q "$build/verified_scheduling/atl" ATL \
-  -Q "$build/verified_scheduling/codegen" Codegen \
-  -Q "$build/examples" Examples \
-  -Q "$build/verified_lowering/proof" Lower \
-  -Q "$build/verified_lowering/inferpad" Inferpad \
-  -Q "$build/verified_lowering/stringify" Stringify \
-  -l "$here/GenLib.v" > lib/gen.out
-rocq repl -batch \
-  -Q "$build/verified_scheduling/atl" ATL \
-  -Q "$build/verified_scheduling/codegen" Codegen \
-  -Q "$build/examples" Examples \
-  -l "$here/GenTest.v" > test/gen.out
+cp "$build/GenLib.output" lib/gen.out
+cp "$build/GenTest.output" test/gen.out
 
 CC=${CC:-clang}
 

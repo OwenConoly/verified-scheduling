@@ -53,7 +53,7 @@ The starting programs in the optimizations are defined and their rescheduled cou
 
 These proofs can be compiled simply by running `dune build` from the root of the repository. To recompile them even though nothing changed, run `dune clean` first.
 A small `Assumptions.v` module is provided that prints all assumptions that each of the given three proof-producing transformations depends on.
-This output is printed when `dune build` compiles `src/verified_lowering/proof/Assumptions.v`.
+This output is recorded in `src/verified_lowering/proof/Assumptions.expected`, and `dune test` checks that it hasn't changed.
 This output should show that the only axioms assumed are functional extensionality (`FunctionalExtensionality.functional_extensionality_dep`) and decidability of nonemptiness for natural-number predicates (`ClassicalDedekindReals.sig_forall_dec`).
 
 ### Performance benchmarking
@@ -123,5 +123,11 @@ cd src/verified_lowering/stringify/test
 ../times.sh
 ```
 
-The table of reshape-operation counts is printed when `dune build` compiles
-`src/verified_lowering/count_reshape/Count.v`.
+The table of reshape-operation counts is recorded in
+`src/verified_lowering/count_reshape/Count.expected`, and `dune test` checks
+that it hasn't changed.
+
+`dune test` compares what `Assumptions.v`, `Count.v`, and the C generators
+`GenLib.v` and `GenTest.v` print with the `.expected` file next to each. If it
+reports a difference and the new output is right, run `dune promote` to update
+the file.

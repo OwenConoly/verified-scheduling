@@ -1,6 +1,5 @@
 (rocq.theory
  (name Stringify)
  (package verified-scheduling)
- (theories Stdlib Ltac2 ATL Codegen Lower)
- (modules Stringify)
+ (theories Stdlib Ltac2 ATL Codegen Lower Examples Inferpad)
  (generate_project_file))
