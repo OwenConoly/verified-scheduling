@@ -1,8 +1,0 @@
-; dune build skips the targets that aren't in a default alias: the generated C
-; code and its tests (src/verified_lowering/stringify) and the reshape counts
-; (src/verified_lowering/count_reshape). See the README.
-
-(alias
- (name default)
- (deps
-  (alias_rec src/default)))

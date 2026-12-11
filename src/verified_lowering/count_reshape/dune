@@ -17,6 +17,3 @@
  (alias figure)
  (action
   (cat %{dep:out.csv})))
-
-(alias
- (name default))
