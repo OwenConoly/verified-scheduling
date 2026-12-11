@@ -15,12 +15,12 @@ The repo structure is as follows:
 atl
 └── src
     ├── examples
+    ├── scripts
     ├── verified_lowering
-    │   ├── inferpad
-    │   ├── proof
-    │   └── stringify
-    │       ├── lib
-    │       └── test
+    │   ├── count_reshape
+    │   ├── inferpad
+    │   ├── proof
+    │   └── stringify
     └── verified_scheduling
         ├── atl
         └── codegen
@@ -34,7 +34,7 @@ lowering process that takes shallowly
 embedded ATL programs and emits C code.
 
 ## Sanity-testing
-To generate and run equivalence checks between outputs of lowering ATL code using the verified scheduling framework, you can run `make lowtest` in `atl/src`.
+To generate and run equivalence checks between outputs of lowering ATL code using the verified scheduling framework, you can run `dune test` from the root of the repository.
 This should display a list of the pairwise tests that were run along with a `passed` symbol meaning that all assertions of equivalence in the test passed.
 
 ## Evaluation
@@ -52,14 +52,14 @@ The starting programs in the optimizations are defined and their rescheduled cou
 | Two-stage Blur |  `Blur.v` | `blur` | `twostagepart` | `blurtwostage` |
 | Tiled Blur | `Blur.v` | `blur` | `total_tiled` | `blurtiled` |
 
-These proofs can be compiled simply by running `make` in `atl/src`. You can also `touch` the files above to force the recompilation of these proofs.
+These proofs can be compiled simply by running `dune build` from the root of the repository. You can also `touch` the files above to force the recompilation of these proofs.
 A small `Assumptions.v` module is provided that prints all assumptions that each of the given three proof-producing transformations depends on.
-This output can be seen by compiling the module by running `make -B assumptions` in `atl/src`.
+This output can be seen by running `dune build @assumptions --force`.
 This output should show that the only axioms assumed are functional extensionality (`FunctionalExtensionality.functional_extensionality_dep`) and decidability of nonemptiness for natural-number predicates (`ClassicalDedekindReals.sig_forall_dec`).
 
 ### Performance benchmarking
-Once the example modules have been built above, you can generate and build the C library containing the example programs.
-The C programs are each defined as a function in their own file dumped in `atl/src/verified_lowering/stringify/lib`.
+Once the example modules have been built above, you can generate and build the C library containing the example programs with `dune build src/verified_lowering/stringify/lib`.
+The C programs are each defined as a function in their own file dumped in `_build/default/src/verified_lowering/stringify/lib`.
 When tested, these files were linked into one static library `libscheds.a` that was linked in the benchmarking driver in the Halide directory.
 
 | ATL Program | C File (in `atl/src/clib`) | Halide file (in `Halide/apps/atl_benchmark`) |
@@ -96,21 +96,39 @@ This is a set of ATL example programs optimized using the verified rewrite
 program. 
 
 ## How to Run
-To compile the compiler correctness proof and the full framework including
-optimizations and lowering and run all
-tests, simply run the following from inside the `src` directory:
-``` make all```
+Works with Rocq 9.1.1 and 9.2. The build uses dune; run all of the commands
+below from the root of the repository.
+
+To compile the ATL language and rewrite framework, the examples, the compiler
+correctness proof, and the pad type inference tactic system (whose tests run
+as part of compilation), run:
+```dune build```
 This build can take several minutes.
 
 To compile only the ATL language and rewrite framework:
-```make atl```
+```dune build src/verified_scheduling/atl```
 
 To compile only the verification of lowering run:
-```make low```
-
-To run the testing of the pad type inference tactic system run:
-```make padtest```
+```dune build src/verified_lowering/proof```
 
 To run the testing of the full verified compilation pipeline of lowering and
-pad-type inferece pipeline on verified-rewrite derived programs run:
-```make lowtest```
+pad-type inference on verified-rewrite derived programs run:
+```dune test```
+The generated C code, `libscheds.a`, and the test executables end up in
+`_build/default/src/verified_lowering/stringify/lib` and `.../test`.
+
+The timing benchmarks (the `*_time` executables) are built along with the
+tests. To run them all:
+```
+cd _build/default/src/verified_lowering/stringify/test
+for f in *_time; do ./$f; done
+```
+
+To print the table of reshape-operation counts (also written to
+`_build/default/src/verified_lowering/count_reshape/out.csv`) run:
+```dune build @figure --force```
+
+The C code is compiled with `clang`; set `CC` to use another compiler, e.g.
+`CC=gcc dune test`. Dune reruns tests
+and printing aliases only when their inputs change; pass `--force` to rerun
+them anyway.

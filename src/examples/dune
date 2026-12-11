@@ -1,0 +1,6 @@
+(rocq.theory
+ (name Examples)
+ (package verified-scheduling)
+ (theories Stdlib ATL)
+ (flags :standard -w -all)
+ (generate_project_file))
