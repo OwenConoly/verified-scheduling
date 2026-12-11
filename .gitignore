@@ -5,3 +5,5 @@
 .lia.cache
 _build/
 _RocqProject
+src/verified_lowering/stringify/lib/
+src/verified_lowering/stringify/test/
