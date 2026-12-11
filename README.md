@@ -95,7 +95,7 @@ This is a set of ATL example programs optimized using the verified rewrite
 program. 
 
 ## How to Run
-Works with Rocq 9.1.1 and 9.2. The build uses dune; run all of the commands
+Works with Rocq 9.2. The build uses dune; run all of the commands
 below from the root of the repository.
 
 To compile the ATL language and rewrite framework, the examples, the compiler
@@ -115,8 +115,6 @@ pad-type inference on verified-rewrite derived programs run:
 ```src/verified_lowering/stringify/lowtest.sh```
 This runs `dune build` first. The generated C code, `libscheds.a`, and the
 test executables end up in `src/verified_lowering/stringify/lib` and `.../test`.
-The C code is compiled with `clang`; set `CC` to use another compiler, e.g.
-`CC=gcc src/verified_lowering/stringify/lowtest.sh`.
 
 The timing benchmarks (the `*_time` executables) are built along with the
 tests. To run them all and collect the results in `time.log`:

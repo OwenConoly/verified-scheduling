@@ -2,7 +2,6 @@
 # Generates C code from GenLib.v and GenTest.v, compiles it, and runs the
 # equivalence tests. The generated code, libscheds.a, and the test and
 # benchmark executables end up in lib/ and test/ next to this script.
-# The C code is compiled with clang; set CC to use another compiler.
 set -e
 cd "$(dirname "$0")"
 here=$PWD
