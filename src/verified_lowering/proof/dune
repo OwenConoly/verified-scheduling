@@ -1,0 +1,6 @@
+(rocq.theory
+ (name Lower)
+ (package verified-scheduling)
+ (theories Stdlib ATL)
+ (modules :standard \ Overflow AssignNoOverwrite)
+ (generate_project_file))

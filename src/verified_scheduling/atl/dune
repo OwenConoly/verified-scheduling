@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ATL)
+ (package verified-scheduling)
+ (theories Stdlib)
+ (generate_project_file))

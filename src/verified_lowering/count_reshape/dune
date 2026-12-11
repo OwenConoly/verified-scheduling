@@ -1,0 +1,5 @@
+(rocq.theory
+ (name Count)
+ (package verified-scheduling)
+ (theories Stdlib ATL Codegen Examples Inferpad Lower)
+ (generate_project_file))
