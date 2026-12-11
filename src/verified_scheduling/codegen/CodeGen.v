@@ -486,8 +486,6 @@ Ltac wrap_gets sh :=
              , "}"::tails))
   end.
 
-Scheme All for list.
-
 Inductive indty :=
 | TUP : string -> string -> indty
 | LIST : string -> list indty -> indty.

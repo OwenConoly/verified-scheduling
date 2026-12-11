@@ -125,6 +125,5 @@ Section trc.
 End trc.
 
 Notation "R ^*" := (trc R) (at level 1).
-Notation "*^ R" := (trcEnd R) (at level 0).
 
 Hint Constructors trc : core.
