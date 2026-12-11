@@ -97,7 +97,6 @@ Ltac Llibfunc funcname names e :=
   ret.
 
 Goal True.
-  Check matmul_string_correct.
   let s := Llibfunc
              constr:("matmul")
                       matmul_args
