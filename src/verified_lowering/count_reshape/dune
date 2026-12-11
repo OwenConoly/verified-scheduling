@@ -1,19 +1,5 @@
-(rule
- (targets out.csv)
- (deps
-  (glob_files ../proof/*.vo)
-  (glob_files ../inferpad/*.vo)
-  (glob_files ../../verified_scheduling/atl/*.vo)
-  (glob_files ../../verified_scheduling/codegen/*.vo)
-  (glob_files ../../examples/*.vo))
- (action
-  (progn
-   (with-stdout-to
-    out.csv
-    (run rocq repl -batch -Q ../proof Lower -Q ../inferpad Inferpad -Q ../../verified_scheduling/atl ATL -Q ../../verified_scheduling/codegen Codegen -Q ../../examples Examples -l %{dep:Count.v}))
-   (run sh %{dep:cleanoutput.sh} out.csv))))
-
-(rule
- (alias figure)
- (action
-  (cat %{dep:out.csv})))
+(rocq.theory
+ (name Count)
+ (package verified-scheduling)
+ (theories Stdlib ATL Codegen Examples Inferpad Lower)
+ (generate_project_file))

@@ -51,9 +51,9 @@ The starting programs in the optimizations are defined and their rescheduled cou
 | Two-stage Blur |  `Blur.v` | `blur` | `twostagepart` | `blurtwostage` |
 | Tiled Blur | `Blur.v` | `blur` | `total_tiled` | `blurtiled` |
 
-These proofs can be compiled simply by running `dune build` from the root of the repository. You can also `touch` the files above to force the recompilation of these proofs.
+These proofs can be compiled simply by running `dune build` from the root of the repository. To recompile them even though nothing changed, run `dune clean` first.
 A small `Assumptions.v` module is provided that prints all assumptions that each of the given three proof-producing transformations depends on.
-This output can be seen by running `dune build @assumptions --force`.
+This output is printed when `dune build` compiles `src/verified_lowering/proof/Assumptions.v`.
 This output should show that the only axioms assumed are functional extensionality (`FunctionalExtensionality.functional_extensionality_dep`) and decidability of nonemptiness for natural-number predicates (`ClassicalDedekindReals.sig_forall_dec`).
 
 ### Performance benchmarking
@@ -123,11 +123,9 @@ cd _build/default/src/verified_lowering/stringify/test
 for f in *_time; do ./$f; done
 ```
 
-To print the table of reshape-operation counts (also written to
-`_build/default/src/verified_lowering/count_reshape/out.csv`) run:
-```dune build @figure --force```
+The table of reshape-operation counts is printed when `dune build` compiles
+`src/verified_lowering/count_reshape/Count.v`.
 
 The C code is compiled with `clang`; set `CC` to use another compiler, e.g.
-`CC=gcc dune test`. Dune reruns tests
-and printing aliases only when their inputs change; pass `--force` to rerun
-them anyway.
+`CC=gcc dune test`. Dune reruns tests only when their inputs change; pass
+`--force` to rerun them anyway.
